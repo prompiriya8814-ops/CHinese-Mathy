@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ตำนานสัตว์เทพ: ผจญภัยพิชิตสถิติ (Enhanced Visual Edition)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f241d;
+  --panel: #1f3930;
+  --line: #ffd66b;
+  --ink: #fff8e8;
+}
+* { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at top, #2d624d 0%, #163329 55%, #0c1c16 100%);
+  color: var(--ink);
+  font-family: "Noto Sans Thai", system-ui, sans-serif;
+  overflow: hidden;
+  touch-action: none;
+}
+
+#g {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+}
+
+#c {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  display: block;
+  background: #152e25;
+  border: 4px solid #f6d47b;
+  border-radius: 14px;
+  box-shadow: 0 10px 0 #081a13, 0 0 28px rgba(119, 220, 168, 0.25);
+}
+
+.box {
+  background: linear-gradient(145deg, #264437, #172b23);
+  border: 3px solid var(--line);
+  box-shadow: 0 0 0 2px #0d1d16, inset 0 0 0 2px #58734d;
+  border-radius: 12px;
+}
+
+button { font: inherit; color: inherit; cursor: pointer; }
+.bt {
+  background: linear-gradient(#b4532a, #7a2f1d);
+  border: 2px solid #ffd66b;
+  border-radius: 9px;
+  padding: 8px 13px;
+  font-weight: 700;
+  box-shadow: 0 3px 0 #381c12;
+  transition: transform 0.08s ease;
+}
+.bt:hover { filter: brightness(1.08); }
+.bt:active { transform: translateY(2px); box-shadow: 0 1px 0 #381c12; }
+
+/* HUD */
+#hud {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+  font-size: 13px;
+  z-index: 4;
+}
+#hud > * { pointer-events: auto; }
+.hb { padding: 6px 12px; font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+/* Dialogue */
+#dlg {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  padding: 12px 18px 14px;
+  display: none;
+  min-height: 92px;
+  z-index: 6;
+}
+#dn { color: var(--line); font-weight: 800; font-size: 15px; }
+#dtx { font-size: clamp(14px, 2.2vw, 18px); line-height: 1.55; margin-top: 4px; }
+#ch { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+#nx { position: absolute; right: 16px; bottom: 8px; color: var(--line); animation: bl .8s infinite; }
+@keyframes bl { 50% { opacity: 0; } }
+
+/* Overlays */
+#qz, #ti, #en {
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(5px);
+  background: rgba(6, 22, 17, 0.78);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 7;
+  padding: 12px;
+}
+#qb, .pn {
+  width: min(580px, 100%);
+  padding: 18px 20px;
+  max-height: 94%;
+  overflow: auto;
+  text-align: center;
+}
+#ti .pn {
+  background: linear-gradient(155deg, #2d6148, #173529);
+  border-color: #ffdc78;
+  box-shadow: 0 0 0 4px #10251c, 0 18px 42px rgba(0, 0, 0, 0.65);
+}
+#qb { text-align: left; }
+.qh { display: flex; justify-content: space-between; color: var(--line); font-size: 13px; font-weight: 700; }
+.qq { font-size: clamp(16px, 2.8vw, 20px); margin: 12px 0; font-weight: 700; line-height: 1.5; }
+.an { display: block; width: 100%; text-align: left; margin-top: 8px; }
+.an:disabled { opacity: 1; }
+.bar { height: 7px; background: #0d1d16; border-radius: 4px; margin-top: 14px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--line); transition: width 0.25s; }
+h1 { margin: 4px 0 8px; color: #ffe18a; text-shadow: 2px 3px #6b3118; font-size: clamp(24px, 5vw, 34px); }
+
+/* Title preview sprites */
+.title-beasts {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px 0 14px;
+  flex-wrap: wrap;
+}
+.title-beasts canvas {
+  width: 56px;
+  height: 56px;
+  image-rendering: pixelated;
+  background: rgba(15, 36, 29, 0.65);
+  border: 2px solid #ffd66b;
+  border-radius: 10px;
+  padding: 2px;
+}
+
+/* Scroll Formula Book (Hidden by default) */
+#book {
+  position: absolute;
+  z-index: 9;
+  right: 16px;
+  top: 64px;
+  bottom: 16px;
+  width: min(330px, 90vw);
+  overflow-y: auto;
+  padding: 16px;
+  background: linear-gradient(160deg, #faf0ca, #e7cf91);
+  color: #49321d;
+  border: 4px solid #a96532;
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72), inset 0 0 0 3px #fff5d6;
+  touch-action: pan-y;
+  user-select: text;
+  display: none;
+}
+#book.open { display: block; animation: slideIn .18s ease-out; }
+@keyframes slideIn { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: translateX(0); } }
+#book h2 { font-size: 19px; margin: 0 0 8px; color: #7b321e; }
+#book h3 { font-size: 15px; color: #1e5238; margin: 12px 0 5px; }
+#book p, #book li { font-size: 13px; line-height: 1.55; margin: 4px 0; }
+#book .seal { background: #7c3823; color: #fff2c8; border-radius: 8px; padding: 7px; font-weight: 700; text-align: center; font-size: 13px; }
+#book .formula { background: #fff8de; border: 1px dashed #a66b37; border-radius: 8px; padding: 8px; font-weight: 700; font-size: 13px; margin: 5px 0; }
+#bookclose {
+  float: right;
+  background: #2e6847;
+  color: #fff5d5;
+  border: 2px solid #9c6a35;
+  border-radius: 7px;
+  padding: 4px 10px;
+  font-weight: 800;
+}
+
+/* Mobile Controls */
+#joy {
+  position: absolute;
+  left: 22px;
+  bottom: 24px;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  border: 3px solid rgba(255, 214, 107, 0.65);
+  touch-action: none;
+  z-index: 5;
+}
+#kn {
+  position: absolute;
+  left: 34px;
+  top: 34px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 214, 107, 0.88);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4);
+}
+#ba {
+  position: absolute;
+  right: 24px;
+  bottom: 34px;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: rgba(185, 42, 32, 0.9);
+  border: 3px solid var(--line);
+  font-size: 26px;
+  font-weight: 800;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45);
+  z-index: 5;
+}
+body.ui #joy, body.ui #ba { display: none; }
+#fd {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .45s;
+  z-index: 8;
+}
+
+@media (max-width: 760px) {
+  #g { padding: 0; }
+  #c { border: 0; border-radius: 0; box-shadow: none; }
+  #hud { top: 6px; left: 6px; right: 6px; font-size: 12px; }
+  #dlg { left: 8px; right: 8px; bottom: 8px; }
+  #book { right: 8px; top: 54px; bottom: 8px; width: min(310px, 92vw); }
+}
+</style>
+</head>
+<body>
+<div id="g">
+  <canvas id="c"></canvas>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="box hb" id="hq"></div>
+    <div style="display:flex;gap:6px;">
+      <button class="bt" id="hm" style="display:none">🏠 กลับหมู่บ้าน</button>
+      <button class="bt" id="booktoggle" title="เปิด/ปิดคัมภีร์สูตร">📜 คัมภีร์</button>
+      <button class="bt" id="mt" title="เปิด/ปิดเสียง">🔊</button>
+    </div>
+  </div>
+
+  <!-- Mobile Controls -->
+  <div id="joy"><div id="kn"></div></div>
+  <button id="ba">A</button>
+
+  <!-- Dialogue Box -->
+  <div id="dlg" class="box">
+    <div id="dn"></div>
+    <div id="dtx"></div>
+    <div id="ch"></div>
+    <span id="nx">▼</span>
+  </div>
+
+  <!-- Quiz Battle -->
+  <div id="qz"><div id="qb" class="box"></div></div>
+
+  <!-- Ending Overlay -->
+  <div id="en">
+    <div class="pn box">
+      <h1>🎉 ภารกิจสำเร็จ!</h1>
+      <p>เจ้าจับสัตว์เทพทั้งสี่ กิเลนทอง และเอาชนะหนูแว่นได้แล้ว<br>คุณคือ “ผู้พิชิตสถิติ” แห่งป่าดงดิบ!</p>
+      <button class="bt" id="eb">เล่นต่อในหมู่บ้าน</button>
+    </div>
+  </div>
+
+  <!-- Title Screen -->
+  <div id="ti" style="display:flex">
+    <div class="pn box">
+      <h1>ตำนานสัตว์เทพ</h1>
+      <p style="margin:0;color:#d6f5e3;font-weight:700;">ผจญภัยพิชิตสถิติ · Enhanced Visual Edition</p>
+      <div class="title-beasts" id="title-preview"></div>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+        <button class="bt" id="sb">▶ เริ่มผจญภัย</button>
+        <button class="bt" id="lb" style="display:none;background:linear-gradient(#2e7d32,#1b5e20)">↻ ต่อเกมเดิม</button>
+      </div>
+      <p style="font-size:12.5px;opacity:.9;margin:12px 0 0;line-height:1.6;">
+        คอม: WASD / ลูกศร เดิน · E / Space / Enter คุย · ตอบด้วยปุ่ม 1–4 · Esc ปิดคัมภีร์<br>
+        มือถือ: ลากจอยซ้าย · กดปุ่ม A คุย / ไปต่อ
+      </p>
+    </div>
+  </div>
+
+  <!-- Formula Scroll Book (Hidden by default) -->
+  <aside id="book">
+    <button id="bookclose" title="ปิดคัมภีร์">✕</button>
+    <h2>📜 คัมภีร์ผู้พิชิตสถิติ</h2>
+    <div class="seal">เปิดอ่านทบทวนความรู้ได้ตลอดการผจญภัย</div>
+    <h3>🏮 1. ตารางแจกแจงความถี่</h3>
+    <p>ใช้จัดข้อมูลเป็นชั้น ๆ เพื่อให้เห็นจำนวนข้อมูลในแต่ละช่วง</p>
+    <div class="formula">ความถี่สัมพัทธ์ = ความถี่ ÷ N<br>ร้อยละ = ความถี่สัมพัทธ์ × 100</div>
+    <p>ความถี่สะสม (F) คือผลรวมความถี่ตั้งแต่ชั้นแรกจนถึงชั้นนั้น</p>
+    <div class="formula">จุดกึ่งกลางชั้น = (ค่าสูงสุด + ค่าต่ำสุด) ÷ 2<br>ความกว้างชั้น = ขอบบน − ขอบล่าง</div>
+    <h3>🔥 2. แผนภาพและการเบ้</h3>
+    <p>แผนภูมิวงกลมแสดงสัดส่วนของข้อมูลแต่ละกลุ่ม</p>
+    <div class="formula">มุม = (ความถี่ ÷ จำนวนข้อมูล) × 360°</div>
+    <ul>
+      <li>เบ้ซ้าย: x̄ &lt; Med &lt; Mode</li>
+      <li>สมมาตร: x̄ = Med = Mode</li>
+      <li>เบ้ขวา: Mode &lt; Med &lt; x̄</li>
+    </ul>
+    <h3>🐯 3. ตำแหน่งข้อมูลและแผนภาพกล่อง</h3>
+    <p>เรียงข้อมูลจากน้อยไปมากก่อน แล้วจึงหาตำแหน่งควอร์ไทล์</p>
+    <div class="formula">Med = (n+1)/2<br>Q₁ = (n+1)/4<br>Q₃ = 3(n+1)/4<br>IQR = Q₃ − Q₁</div>
+    <p>ค่านอกเกณฑ์: ต่ำกว่า Q₁ − 1.5IQR หรือสูงกว่า Q₃ + 1.5IQR</p>
+    <h3>🐉 4. ค่ากลางของข้อมูล</h3>
+    <div class="formula">ค่าเฉลี่ย x̄ = Σx ÷ n<br>ค่าเฉลี่ยถ่วงน้ำหนัก = Σwx ÷ Σw</div>
+    <p>มัธยฐานคือค่ากลางเมื่อเรียงข้อมูล ส่วนฐานนิยมคือค่าที่พบมากที่สุด</p>
+    <h3>🦄 5. ค่าวัดการกระจาย</h3>
+    <div class="formula">พิสัย = มากสุด − น้อยสุด<br>ความแปรปรวน = Σ(x−μ)² ÷ N<br>S.D. = √ความแปรปรวน<br>C.V. = σ ÷ |μ|</div>
+    <p>ความแปรปรวนของกลุ่มตัวอย่างใช้ตัวหาร n − 1</p>
+    <h3>🌿 เคล็ดลับนักผจญภัย</h3>
+    <p>คุยกับผู้รู้หน้าบ้านเพื่อฟังสรุปก่อนออกเดินทาง และตอบคำถามให้ถูกอย่างน้อย 3 ใน 5 ข้อเพื่อจับสัตว์เทพ!</p>
+  </aside>
+
+  <div id="fd"></div>
+</div>
+
+<script>
+/* =========================================================
+   SETUP & UTILITIES
+   ========================================================= */
+const W = 400, H = 264, T = 24;
+const $ = s => document.querySelector(s);
+const cv = $('#c'), cx = cv.getContext('2d');
+cv.width = W; cv.height = H;
+cx.imageSmoothingEnabled = false;
+
+const _ = 99;
+const sl = ms => new Promise(r => setTimeout(r, ms));
+const rnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+function mkCanvas(w, h, fn) {
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  g.imageSmoothingEnabled = false;
+  fn(g, w, h);
+  return c;
+}
+function px(g, x, y, w, h, col) {
+  g.fillStyle = col;
+  g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+}
+
+/* =========================================================
+   HIGH-DETAIL PIXEL ART SPRITES (Hero, 5 NPCs, 6 Beasts)
+   ========================================================= */
+// Hero: brown hair, grey shirt, blue jeans, brown boots, holding scroll (24x32)
+function makeHero(facingBack = false, step = 0) {
+  return mkCanvas(24, 32, g => {
+    const legOff = step === 1 ? 2 : step === 2 ? -2 : 0;
+    // Boots
+    px(g, 6, 27 + legOff, 5, 4, '#5c3317');
+    px(g, 13, 27 - legOff, 5, 4, '#5c3317');
+    px(g, 6, 29 + legOff, 5, 2, '#3a1f0d');
+    px(g, 13, 29 - legOff, 5, 2, '#3a1f0d');
+    // Blue Jeans
+    px(g, 7, 21, 4, 7 + Math.max(0, legOff), '#1d4ed8');
+    px(g, 13, 21, 4, 7 + Math.max(0, -legOff), '#1d4ed8');
+    px(g, 7, 19, 10, 4, '#1e40af');
+    px(g, 8, 22, 2, 4, '#3b82f6');
+    // Grey Shirt & Shoulder Strap
+    px(g, 6, 13, 12, 7, '#64748b');
+    px(g, 7, 14, 10, 5, '#7c8ea0');
+    px(g, 6, 13, 12, 1, '#475569');
+    px(g, 8, 13, 2, 7, '#78350f'); // satchel strap
+    // Arms
+    px(g, 3, 14, 3, 6, '#f2c9a0');
+    px(g, 18, 14, 3, 6, '#f2c9a0');
+    // Scroll held in right hand
+    px(g, 18, 16, 4, 7, '#f7e5b0');
+    px(g, 17, 15, 6, 2, '#b45309');
+    px(g, 17, 22, 6, 2, '#b45309');
+    px(g, 19, 18, 2, 3, '#c2410c');
+    // Head
+    px(g, 6, 4, 12, 10, '#f2c9a0');
+    px(g, 5, 5, 1, 7, '#3b1f14');
+    px(g, 18, 5, 1, 7, '#3b1f14');
+    // Hair (layered brown)
+    px(g, 5, 2, 14, 5, '#5c2e1c');
+    px(g, 6, 1, 12, 2, '#7c3f25');
+    px(g, 4, 4, 2, 4, '#4a2415');
+    px(g, 18, 4, 2, 4, '#4a2415');
+    if (facingBack) {
+      px(g, 6, 4, 12, 8, '#5c2e1c');
+      px(g, 7, 5, 10, 4, '#7c3f25');
+    } else {
+      // Hair bangs
+      px(g, 6, 5, 3, 2, '#5c2e1c');
+      px(g, 11, 5, 4, 2, '#5c2e1c');
+      // Eyes
+      px(g, 8, 8, 2, 3, '#1e293b');
+      px(g, 14, 8, 2, 3, '#1e293b');
+      px(g, 8, 8, 1, 1, '#ffffff');
+      px(g, 14, 8, 1, 1, '#ffffff');
+      // Blush & smile
+      px(g, 7, 11, 2, 1, '#f4978e');
+      px(g, 15, 11, 2, 1, '#f4978e');
+      px(g, 11, 11, 2, 1, '#b5655d');
+    }
+  });
+}
+
+// 5 Ancient Chinese Village NPCs (24x32)
+function makeNPC(idx) {
+  const palettes = [
+    { robe: '#15803d', trim: '#facc15', hair: '#e2e8f0', beard: true, hat: 'scholar' }, // ลุงหลี่ (green)
+    { robe: '#b91c1c', trim: '#fde047', hair: '#1e1b2e', pin: true, hat: 'bun' },       // เจ๊เหม่ย (red)
+    { robe: '#0369a1', trim: '#bae6fd', hair: '#334155', hat: 'band' },                // เสี่ยวหู่ (blue)
+    { robe: '#475569', trim: '#e2e8f0', hair: '#cbd5e1', beard: true, hat: 'sage' },   // อาจารย์หลง (grey)
+    { robe: '#b45309', trim: '#fef08a', hair: '#f8fafc', beard: true, hat: 'crown' }   // ท่านเฉิน (gold)
+  ];
+  const p = palettes[idx];
+  return mkCanvas(24, 32, g => {
+    // Shoes
+    px(g, 7, 29, 4, 2, '#1f2937');
+    px(g, 13, 29, 4, 2, '#1f2937');
+    // Traditional robe
+    px(g, 5, 14, 14, 15, p.robe);
+    px(g, 6, 13, 12, 16, p.robe);
+    px(g, 11, 14, 2, 15, p.trim); // center trim
+    px(g, 5, 22, 14, 2, p.trim);  // sash
+    px(g, 6, 14, 12, 2, p.trim);  // collar
+    // Wide sleeves
+    px(g, 3, 15, 3, 8, p.robe);
+    px(g, 18, 15, 3, 8, p.robe);
+    px(g, 3, 22, 3, 2, '#f2c9a0');
+    px(g, 18, 22, 3, 2, '#f2c9a0');
+    // Head
+    px(g, 6, 5, 12, 9, '#f2c9a0');
+    px(g, 8, 8, 2, 2, '#1e293b');
+    px(g, 14, 8, 2, 2, '#1e293b');
+    // Hair & accessories
+    px(g, 5, 3, 14, 4, p.hair);
+    if (p.beard) {
+      px(g, 9, 12, 6, 5, p.hair);
+      px(g, 10, 17, 4, 2, p.hair);
+    }
+    if (p.pin) {
+      px(g, 8, 1, 8, 4, p.hair);
+      px(g, 14, 2, 7, 1, '#facc15');
+      px(g, 20, 1, 2, 3, '#ef4444');
+    }
+    if (p.hat === 'scholar') {
+      px(g, 4, 2, 16, 2, '#065f46');
+      px(g, 7, 0, 10, 3, '#047857');
+    } else if (p.hat === 'crown') {
+      px(g, 6, 1, 12, 3, '#facc15');
+      px(g, 10, 0, 4, 2, '#ef4444');
+    } else if (p.hat === 'band') {
+      px(g, 5, 4, 14, 2, '#38bdf8');
+    } else if (p.hat === 'sage') {
+      px(g, 8, 0, 8, 4, '#334155');
+      px(g, 11, 0, 2, 2, '#facc15');
+    }
+  });
+}
+
+// 1. Black Tortoise (Blue-gold shell, emerald body with spots) 48x40
+function makeTortoise() {
+  return mkCanvas(48, 40, g => {
+    // Flippers/legs
+    px(g, 8, 28, 8, 9, '#0f766e');
+    px(g, 10, 29, 4, 6, '#5eead4');
+    px(g, 12, 31, 2, 2, '#042f2e');
+    px(g, 26, 26, 10, 11, '#115e59');
+    px(g, 28, 27, 6, 8, '#2dd4bf');
+    px(g, 30, 30, 2, 2, '#042f2e');
+    px(g, 31, 33, 2, 2, '#042f2e');
+    // Tail
+    px(g, 2, 24, 6, 4, '#0f766e');
+    px(g, 1, 25, 3, 2, '#5eead4');
+    // Head & Neck
+    px(g, 34, 14, 10, 10, '#14b8a6');
+    px(g, 37, 10, 9, 8, '#2dd4bf');
+    px(g, 38, 9, 7, 2, '#5eead4');
+    px(g, 42, 12, 2, 2, '#0f172a'); // eye
+    px(g, 43, 12, 1, 1, '#ffffff');
+    // Neck stripe
+    px(g, 33, 18, 7, 2, '#fde047');
+    // Shell dome (vibrant blue + gold hex grid)
+    px(g, 8, 12, 26, 16, '#0284c7');
+    px(g, 11, 9, 20, 4, '#0ea5e9');
+    px(g, 14, 7, 14, 3, '#38bdf8');
+    px(g, 6, 18, 29, 8, '#0369a1');
+    // Gold geometric shell borders
+    px(g, 8, 24, 27, 2, '#facc15');
+    px(g, 12, 13, 2, 12, '#facc15');
+    px(g, 20, 9, 2, 16, '#facc15');
+    px(g, 28, 13, 2, 12, '#facc15');
+    px(g, 10, 15, 22, 2, '#fde047');
+    px(g, 14, 20, 14, 2, '#fde047');
+    // Highlights
+    px(g, 14, 11, 4, 2, '#7dd3fc');
+    px(g, 22, 11, 4, 2, '#7dd3fc');
+  });
+}
+
+// 2. Phoenix (Blazing red-orange-gold wings + crown flame) 48x44
+function makePhoenix() {
+  return mkCanvas(48, 44, g => {
+    // Crown flame above head
+    px(g, 21, 1, 6, 10, '#ea580c');
+    px(g, 22, 0, 4, 8, '#f97316');
+    px(g, 23, 3, 2, 6, '#fde047');
+    // Left Wing
+    px(g, 2, 8, 14, 6, '#991b1b');
+    px(g, 4, 12, 14, 8, '#dc2626');
+    px(g, 6, 18, 14, 8, '#ea580c');
+    px(g, 8, 10, 6, 12, '#f59e0b');
+    px(g, 3, 9, 4, 14, '#facc15');
+    // Right Wing
+    px(g, 32, 8, 14, 6, '#991b1b');
+    px(g, 30, 12, 14, 8, '#dc2626');
+    px(g, 28, 18, 14, 8, '#ea580c');
+    px(g, 34, 10, 6, 12, '#f59e0b');
+    px(g, 41, 9, 4, 14, '#facc15');
+    // Tail feathers
+    px(g, 18, 28, 12, 11, '#b91c1c');
+    px(g, 20, 30, 8, 12, '#f97316');
+    px(g, 22, 32, 4, 11, '#fde047');
+    // Body & Chest
+    px(g, 18, 14, 12, 16, '#ea580c');
+    px(g, 20, 17, 8, 11, '#facc15');
+    px(g, 22, 19, 4, 7, '#fef08a');
+    // Head & Beak
+    px(g, 19, 10, 10, 7, '#dc2626');
+    px(g, 20, 12, 2, 2, '#0f172a');
+    px(g, 26, 12, 2, 2, '#0f172a');
+    px(g, 21, 12, 1, 1, '#fef08a');
+    px(g, 27, 12, 1, 1, '#fef08a');
+    px(g, 22, 14, 4, 4, '#f59e0b');
+  });
+}
+
+// 3. White Tiger (Crisp white fur, bold black stripes, blue eyes, curled tail) 48x40
+function makeTiger() {
+  return mkCanvas(48, 40, g => {
+    // Curled Tail
+    px(g, 8, 4, 16, 3, '#f8fafc');
+    px(g, 6, 6, 4, 10, '#f8fafc');
+    px(g, 8, 14, 10, 3, '#f8fafc');
+    px(g, 22, 6, 3, 5, '#0f172a');
+    px(g, 12, 4, 2, 3, '#0f172a');
+    px(g, 6, 10, 4, 2, '#0f172a');
+    // Body
+    px(g, 10, 16, 26, 14, '#ffffff');
+    px(g, 12, 14, 22, 16, '#f1f5f9');
+    px(g, 10, 26, 7, 10, '#e2e8f0'); // back leg
+    px(g, 22, 26, 8, 12, '#ffffff'); // front paw
+    px(g, 23, 35, 6, 2, '#0f172a');  // claws
+    // Black stripes
+    px(g, 13, 16, 2, 7, '#0f172a');
+    px(g, 17, 15, 2, 9, '#0f172a');
+    px(g, 21, 16, 2, 8, '#0f172a');
+    px(g, 12, 28, 3, 2, '#0f172a');
+    px(g, 23, 29, 4, 2, '#0f172a');
+    // Head
+    px(g, 24, 11, 18, 16, '#ffffff');
+    px(g, 23, 9, 4, 4, '#0f172a'); // left ear
+    px(g, 39, 9, 4, 4, '#0f172a'); // right ear
+    px(g, 25, 10, 2, 2, '#f8fafc');
+    px(g, 40, 10, 2, 2, '#f8fafc');
+    // Forehead stripes
+    px(g, 31, 12, 4, 2, '#0f172a');
+    px(g, 32, 15, 2, 2, '#0f172a');
+    // Bright blue eyes
+    px(g, 28, 17, 3, 2, '#0ea5e9');
+    px(g, 35, 17, 3, 2, '#0ea5e9');
+    px(g, 29, 17, 1, 1, '#ffffff');
+    px(g, 36, 17, 1, 1, '#ffffff');
+    // Cheek stripes & snout
+    px(g, 25, 20, 3, 2, '#0f172a');
+    px(g, 38, 20, 3, 2, '#0f172a');
+    px(g, 31, 20, 4, 2, '#f472b6'); // nose
+    px(g, 30, 23, 6, 3, '#0f172a');
+    px(g, 31, 24, 4, 2, '#fb7185'); // mouth
+  });
+}
+
+// 4. Celestial Dragon (Gold/red/white scales, teal mane, holding gold ingot, fire breath) 48x44
+function makeDragon() {
+  return mkCanvas(48, 44, g => {
+    // Teal mane
+    px(g, 6, 8, 12, 20, '#0f766e');
+    px(g, 4, 12, 8, 14, '#14b8a6');
+    px(g, 8, 6, 10, 8, '#2dd4bf');
+    // S-curved Dragon Body (red & white & gold scales)
+    px(g, 10, 20, 16, 20, '#dc2626');
+    px(g, 12, 22, 12, 16, '#facc15');
+    px(g, 14, 24, 4, 4, '#ffffff');
+    px(g, 18, 28, 4, 4, '#ffffff');
+    px(g, 14, 32, 4, 4, '#dc2626');
+    px(g, 10, 36, 18, 6, '#b91c1c');
+    // Golden Ingot in claw
+    px(g, 3, 28, 10, 6, '#eab308');
+    px(g, 5, 26, 6, 4, '#fef08a');
+    // Head
+    px(g, 14, 6, 18, 12, '#eab308');
+    px(g, 16, 8, 14, 8, '#fde047');
+    px(g, 18, 12, 12, 6, '#7f1d1d'); // open mouth
+    px(g, 20, 15, 3, 2, '#ffffff'); // fangs
+    // Horns & Red Cap
+    px(g, 10, 2, 6, 5, '#fef08a');
+    px(g, 22, 1, 8, 5, '#dc2626');
+    px(g, 21, 4, 10, 2, '#064e3b');
+    // Glowing cyan eye
+    px(g, 22, 8, 4, 3, '#22d3ee');
+    px(g, 23, 7, 2, 5, '#ffffff');
+    // Whisker
+    px(g, 30, 8, 4, 2, '#fef08a');
+    px(g, 32, 6, 3, 2, '#ffffff');
+    // Sparkling fire breath
+    px(g, 30, 14, 14, 10, '#f97316');
+    px(g, 34, 16, 12, 8, '#ec4899');
+    px(g, 36, 15, 4, 4, '#fef08a');
+    px(g, 42, 19, 3, 3, '#ffffff');
+  });
+}
+
+// 5. Golden Qilin (Final Boss - Radiant gold body, flame mane & tail) 48x44
+function makeQilin() {
+  return mkCanvas(48, 44, g => {
+    // Flame tail
+    px(g, 4, 18, 8, 12, '#f97316');
+    px(g, 5, 16, 6, 10, '#facc15');
+    px(g, 6, 14, 4, 6, '#fef08a');
+    // Golden Legs
+    px(g, 12, 28, 5, 12, '#ca8a04');
+    px(g, 20, 29, 5, 11, '#eab308');
+    px(g, 28, 28, 5, 12, '#ca8a04');
+    px(g, 34, 29, 5, 11, '#eab308');
+    // Hooves (fiery)
+    px(g, 11, 38, 6, 3, '#b45309');
+    px(g, 19, 38, 6, 3, '#b45309');
+    px(g, 27, 38, 6, 3, '#b45309');
+    px(g, 33, 38, 6, 3, '#b45309');
+    // Radiant Body
+    px(g, 10, 18, 26, 12, '#eab308');
+    px(g, 12, 19, 22, 9, '#facc15');
+    px(g, 14, 21, 16, 5, '#fef08a');
+    // Flame Mane
+    px(g, 24, 8, 10, 12, '#f59e0b');
+    px(g, 26, 6, 8, 8, '#fde047');
+    // Majestic Head & Antlers
+    px(g, 30, 8, 14, 11, '#eab308');
+    px(g, 32, 10, 10, 8, '#fde047');
+    px(g, 34, 2, 3, 7, '#fef08a'); // antler
+    px(g, 39, 3, 3, 6, '#fef08a');
+    px(g, 38, 12, 3, 2, '#0f172a'); // eye
+    px(g, 39, 12, 1, 1, '#ffffff');
+  });
+}
+
+// 6. Glasses Mouse (Secret Boss - Teal-grey mouse, giant round orange-gold glasses, holding cheese) 40x40
+function makeMouse() {
+  return mkCanvas(40, 40, g => {
+    // Curled tail
+    px(g, 30, 28, 7, 2, '#b45309');
+    px(g, 35, 22, 2, 8, '#b45309');
+    px(g, 31, 20, 6, 2, '#b45309');
+    // Big round ears
+    px(g, 6, 4, 12, 12, '#5f9ea0');
+    px(g, 22, 4, 12, 12, '#5f9ea0');
+    px(g, 24, 6, 8, 8, '#d97706');
+    // Body & Head
+    px(g, 10, 12, 20, 22, '#64b5b5');
+    px(g, 12, 10, 16, 22, '#7fd6d6');
+    // Feet
+    px(g, 12, 34, 5, 3, '#b45309');
+    px(g, 23, 34, 5, 3, '#b45309');
+    // Cheese held in paws
+    px(g, 16, 26, 8, 6, '#facc15');
+    px(g, 18, 25, 4, 2, '#fef08a');
+    px(g, 15, 27, 3, 4, '#d97706');
+    px(g, 22, 27, 3, 4, '#d97706');
+    // Giant round glasses (orange-gold frame)
+    px(g, 4, 14, 13, 12, '#d97706');
+    px(g, 21, 14, 13, 12, '#d97706');
+    px(g, 17, 19, 4, 2, '#d97706');
+    // Glass lenses
+    px(g, 6, 16, 9, 8, '#dcfce7');
+    px(g, 23, 16, 9, 8, '#dcfce7');
+    px(g, 7, 17, 3, 3, '#fef9c3');
+    px(g, 24, 17, 3, 3, '#fef9c3');
+    // Pupils
+    px(g, 10, 19, 3, 3, '#0f172a');
+    px(g, 27, 19, 3, 3, '#0f172a');
+    px(g, 11, 19, 1, 1, '#ffffff');
+    px(g, 28, 19, 1, 1, '#ffffff');
+  });
+}
+
+const SP = {
+  heroF: [makeHero(false, 0), makeHero(false, 1), makeHero(false, 2)],
+  heroB: [makeHero(true, 0), makeHero(true, 1), makeHero(true, 2)],
+  npc: [0, 1, 2, 3, 4].map(makeNPC),
+  turtle: makeTortoise(),
+  phoenix: makePhoenix(),
+  tiger: makeTiger(),
+  dragon: makeDragon(),
+  qilin: makeQilin(),
+  mouse: makeMouse()
+};
+
+// Render preview icons on title screen
+['turtle', 'phoenix', 'tiger', 'dragon', 'qilin', 'mouse'].forEach(k => {
+  const mini = document.createElement('canvas');
+  mini.width = 48; mini.height = 44;
+  const mg = mini.getContext('2d');
+  mg.imageSmoothingEnabled = false;
+  mg.drawImage(SP[k], 0, 0, 48, 44);
+  $('#title-preview').appendChild(mini);
+});
+
+/* =========================================================
+   GAME DATA (Preserved from spirit_beasts_village_enhanced.html)
+   ========================================================= */
+const BV = ['#3d8b3a', '#2f7a32', '#1e5e2c', '#4ade80', '#2b95d6'];
+const B = [
+  ['#2c5a4c', '#244b3f', '#173d33', '#2a7a5a', '#2d6aa8'],
+  ['#5a2a22', '#7a3328', '#3a1a14', '#a84a2a', '#ff7a1a'],
+  ['#cbd5e1', '#e2e8f0', '#64748b', '#f8fafc', '#7fb6d8'],
+  ['#2c6e8a', '#3a85a3', '#1b4d66', '#3aa5a0', '#5ab8e8'],
+  ['#6b5a1e', '#85722a', '#4a3c10', '#c9a227', '#7ad0ff']
+];
+const M = [
+  { n: 'เต่าดำ', sp: 'turtle', npc: 'ลุงหลี่', zone: 'หนองน้ำมรกต', topic: 'ตารางแจกแจงความถี่', ic: '🐢' },
+  { n: 'หงส์เพลิง', sp: 'phoenix', npc: 'เจ๊เหม่ย', zone: 'ลานลาวาในป่าลึก', topic: 'แผนภาพและลักษณะการเบ้', ic: '🔥' },
+  { n: 'พยัคฆ์ขาว', sp: 'tiger', npc: 'เสี่ยวหู่', zone: 'ทุ่งหมอกขาวกลางป่า', topic: 'ตำแหน่งข้อมูลและแผนภาพกล่อง', ic: '🐯' },
+  { n: 'มังกรฟ้า', sp: 'dragon', npc: 'อาจารย์หลง', zone: 'หุบเขาเมฆาสีคราม', topic: 'ค่ากลางของข้อมูล', ic: '🐉' },
+  { n: 'กิเลนทอง (บอส)', sp: 'qilin', npc: 'ท่านเฉิน', zone: 'ลานศักดิ์สิทธิ์สีทอง', topic: 'ค่าวัดการกระจาย', ic: '🦄' }
+];
+const TX = [
+  ["ตารางแจกแจงความถี่: ความถี่สะสม (F) คือผลรวมความถี่ตั้งแต่ชั้นแรกถึงชั้นนั้น", "ความถี่สัมพัทธ์ = ความถี่ ÷ N (รวมทุกชั้น = 1) ส่วนร้อยละ = ความถี่สัมพัทธ์ × 100", "ขอบล่าง = (ค่าต่ำสุดของชั้น + ค่าสูงสุดของชั้นก่อนหน้า) ÷ 2 ส่วนขอบบน = (ค่าสูงสุดของชั้น + ค่าต่ำสุดของชั้นถัดไป) ÷ 2", "จุดกึ่งกลางชั้น = (ค่าสูงสุด + ค่าต่ำสุดของชั้น) ÷ 2 และความกว้างชั้น I = ขอบบน − ขอบล่าง"],
+  ["มุมของแผนภูมิวงกลม = (ความถี่ ÷ จำนวนข้อมูล) × 360°", "โค้งเบ้ซ้าย: x̄ < Med < Mode · โค้งสมมาตร: x̄ = Med = Mode", "โค้งเบ้ขวา: Mode < Med < x̄ (หางยาวไปทางขวา ค่าเฉลี่ยถูกดึงไปทางหาง)"],
+  ["เรียงข้อมูลน้อยไปมากก่อนเสมอ แล้วหาตำแหน่ง: Med อยู่ที่ (n+1)/2", "Q1 อยู่ตำแหน่ง (n+1)/4, Q2 = 2(n+1)/4, Q3 = 3(n+1)/4 ถ้าเป็นทศนิยมให้เฉลี่ยข้อมูลสองตัวที่ขนาบ", "ค่านอกเกณฑ์: ต่ำกว่า Q1 − 1.5(Q3−Q1) หรือสูงกว่า Q3 + 1.5(Q3−Q1)"],
+  ["ค่าเฉลี่ยเลขคณิต x̄ = Σx ÷ n และจำไว้ว่า Σx = n·x̄", "ค่าเฉลี่ยถ่วงน้ำหนัก = Σwx ÷ Σw เช่น เกรดเฉลี่ยถ่วงหน่วยกิต", "มัธยฐานอยู่ตำแหน่ง (n+1)/2 ทนต่อค่าผิดปกติกว่าค่าเฉลี่ย · ฐานนิยมคือค่าที่ซ้ำมากที่สุด อาจมีหลายค่าหรือไม่มีเลย"],
+  ["พิสัย = มากสุด − น้อยสุด · IQR = Q3 − Q1", "ความแปรปรวนประชากร σ² = Σ(x−μ)² ÷ N ส่วนกลุ่มตัวอย่าง s² หารด้วย n − 1", "S.D. = รากที่สองของความแปรปรวน · C.V. = σ/|μ| ใช้เปรียบเทียบการกระจายสัมพัทธ์"]
+];
+const Q = [
+  [["ความถี่สัมพัทธ์ของชั้นหนึ่งหาได้จาก?", "ความถี่ ÷ N", "ความถี่ × N", "N ÷ ความถี่", "ความถี่ − N"], ["ความถี่ 3 ชั้นแรกคือ 4, 6, 5 ความถี่สะสมของชั้นที่ 3 เท่ากับ?", "15", "5", "11", "6"], ["ชั้น 11–20 และ 21–30 ขอบบนของชั้น 11–20 คือ?", "20.5", "20", "21", "19.5"], ["จุดกึ่งกลางของชั้น 11–20 คือ?", "15.5", "15", "16", "10.5"], ["N = 40 ชั้นหนึ่งมีความถี่ 8 ร้อยละของความถี่สัมพัทธ์คือ?", "20", "8", "5", "32"]],
+  [["แผนภูมิวงกลม N = 20 ความถี่ 5 มุมที่จุดศูนย์กลางคือ?", "90°", "45°", "72°", "180°"], ["โค้งความถี่เบ้ขวา ข้อใดถูก?", "Mode < Med < x̄", "x̄ < Med < Mode", "x̄ = Med = Mode", "Med < Mode < x̄"], ["โค้งความถี่เบ้ซ้าย ข้อใดถูก?", "x̄ < Med < Mode", "Mode < Med < x̄", "x̄ = Med = Mode", "Mode < x̄ < Med"], ["ข้อมูลแจกแจงแบบสมมาตร ข้อใดจริง?", "x̄ = Med = Mode", "x̄ > Med", "Mode > Med", "x̄ < Mode"], ["N = 36 ความถี่ 12 มุมที่จุดศูนย์กลางคือ?", "120°", "90°", "108°", "60°"]],
+  [["ข้อมูล n = 9 (เรียงแล้ว) มัธยฐานอยู่ตำแหน่งที่?", "5", "4.5", "4", "9"], ["n = 11 Q1 อยู่ตำแหน่งที่?", "3", "2.75", "2", "4"], ["n = 7 Q3 อยู่ตำแหน่งที่?", "6", "5.25", "5", "7"], ["Q1 = 20, Q3 = 40 ขอบเขตบนของค่านอกเกณฑ์คือ?", "70", "60", "50", "80"], ["Q1 = 20, Q3 = 40 ขอบเขตล่างของค่านอกเกณฑ์คือ?", "−10", "0", "10", "−30"]],
+  [["2, 4, 6, 8, 10 ค่าเฉลี่ยเลขคณิตคือ?", "6", "5", "7", "30"], ["3, 5, 5, 7, 9, 5 ฐานนิยมคือ?", "5", "3", "7", "9"], ["1, 3, 7, 9, 20 มัธยฐานคือ?", "7", "8", "9", "20"], ["วิชา A ได้ 80 (3 หน่วยกิต) วิชา B ได้ 60 (1 หน่วยกิต) เกรดถ่วงน้ำหนักคือ?", "75", "70", "72", "68"], ["n = 5 ค่าเฉลี่ย 12 ผลรวมข้อมูลคือ?", "60", "17", "12", "2.4"]],
+  [["ข้อมูล 4, 9, 15, 20 พิสัยคือ?", "16", "11", "20", "5"], ["Q3 = 50, Q1 = 32 IQR คือ?", "18", "82", "41", "16"], ["S.D. ของประชากร = 4 ความแปรปรวนประชากรคือ?", "16", "2", "8", "4"], ["σ = 5, μ = 20 ค่า C.V. คือ?", "0.25", "4", "0.5", "100"], ["ความแปรปรวนของกลุ่มตัวอย่างหารด้วยอะไร?", "n − 1", "n", "n + 1", "N"]]
+];
+
+/* =========================================================
+   8-BIT CHIPTUNE AUDIO ENGINE
+   ========================================================= */
+let AC, master, mute = false, cur = null, step = 0, nextT = 0, nb;
+function ac() {
+  if (!AC) {
+    AC = new (window.AudioContext || window.webkitAudioContext)();
+    master = AC.createGain();
+    master.gain.value = 0.45;
+    master.connect(AC.destination);
+  }
+  if (AC.state === 'suspended') AC.resume();
+}
+const N = n => 261.63 * Math.pow(2, n / 12);
+function tone(f, t, d, ty = 'square', v = 0.08) {
+  if (!AC || mute) return;
+  const o = AC.createOscillator(), g = AC.createGain();
+  o.type = ty; o.frequency.setValueAtTime(f, t);
+  g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + d);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + d + 0.02);
+}
+function kick(t) {
+  const o = AC.createOscillator(), g = AC.createGain();
+  o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.12);
+  g.gain.setValueAtTime(0.25, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.16);
+}
+function hat(t) {
+  if (!nb) {
+    nb = AC.createBuffer(1, 2205, AC.sampleRate);
+    const d = nb.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  }
+  const s = AC.createBufferSource(), g = AC.createGain();
+  s.buffer = nb; g.gain.setValueAtTime(0.04, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+  s.connect(g); g.connect(master); s.start(t);
+}
+const bass = (r, e) => Array.from({ length: 32 }, (_, i) => i % e ? 99 : r[i >> 3]);
+const TR = {
+  v: { b: 132, m: [12, _, 14, 16, 19, _, 16, 14, 12, _, 9, 12, 14, _, _, _, 16, _, 19, 21, 19, _, 16, 14, 12, 14, 16, 14, 12, _, _, _], bs: bass([0, -3, -5, -3], 4) },
+  z: { b: 118, m: [9, _, 12, _, 14, _, 16, 14, 12, _, 9, _, 7, _, 9, _, 12, _, 14, 16, 19, _, 16, _, 14, 12, 9, _, 12, _, _, _], bs: bass([-3, -3, -5, -8], 4) },
+  q: { b: 176, m: [16, 19, 16, 12, 15, 19, 15, 12, 14, 17, 14, 11, 12, 16, 19, 16, 16, 19, 23, 19, 16, 19, 15, 12, 14, 17, 21, 17, 19, 16, 12, _], bs: bass([4, 0, 2, -1], 2) }
+};
+function music(k) { cur = k; step = 0; if (AC) nextT = AC.currentTime + 0.05; }
+setInterval(() => {
+  if (!AC || !cur || mute) return;
+  const tr = TR[cur], dt = 60 / tr.b / 2;
+  if (nextT < AC.currentTime) nextT = AC.currentTime + 0.05;
+  while (nextT < AC.currentTime + 0.3) {
+    const i = step % 32, n = tr.m[i], b = tr.bs[i];
+    if (n !== _) { tone(N(n), nextT, dt * 0.9, 'square', 0.05); tone(N(n) * 1.006, nextT, dt * 0.9, 'square', 0.02); }
+    if (b !== _) tone(N(b - 12), nextT, dt * 1.6, 'triangle', 0.16);
+    if (i % 8 === 0) kick(nextT);
+    if (i % 2) hat(nextT);
+    nextT += dt; step++;
+  }
+}, 80);
+function seq(a, g, ty = 'square') { if (!AC || mute) return; a.forEach((n, k) => tone(N(n - 60), AC.currentTime + k * g, g * 1.6, ty, 0.09)); }
+const sfx = {
+  tap: () => seq([76], 0.05),
+  ok: () => seq([72, 76, 79, 84], 0.07),
+  no: () => seq([60, 57, 53], 0.13, 'sawtooth'),
+  win: () => seq([60, 64, 67, 72, 67, 72, 76, 79, 84], 0.11),
+  warp: () => {
+    if (!AC || mute) return;
+    const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime;
+    o.type = 'square'; o.frequency.setValueAtTime(200, t); o.frequency.exponentialRampToValueAtTime(1400, t + 0.5);
+    g.gain.setValueAtTime(0.07, t); g.gain.linearRampToValueAtTime(0, t + 0.5);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.5);
+  }
+};
+
+/* =========================================================
+   WORLD & ENHANCED CHINESE VILLAGE / DUNGEON RENDERING
+   ========================================================= */
+function drawHouse(c, x, y, k) {
+  const w = T * 5, h = T * 4;
+  // Stone foundation
+  px(c, x + 6, y + h - 10, w - 12, 10, '#64748b');
+  px(c, x + 8, y + h - 8, w - 16, 4, '#94a3b8');
+  // Plaster walls
+  px(c, x + 10, y + 38, w - 20, h - 46, '#e8dcc0');
+  // Dark wood pillars
+  [10, 38, w - 42, w - 14].forEach(ox => px(c, x + ox, y + 38, 6, h - 46, '#4a1d1f'));
+  // Windows
+  px(c, x + 20, y + 50, 14, 14, '#1e3a46');
+  px(c, x + 22, y + 52, 10, 10, '#fde68a');
+  px(c, x + w - 34, y + 50, 14, 14, '#1e3a46');
+  px(c, x + w - 32, y + 52, 10, 10, '#fde68a');
+  // Door
+  px(c, x + w / 2 - 11, y + 50, 22, h - 58, '#7f1d1d');
+  px(c, x + w / 2 - 9, y + 52, 18, h - 62, '#991b1b');
+  px(c, x + w / 2 + 5, y + 66, 3, 3, '#facc15');
+  // Curved Chinese roof (dark crimson/black tiles)
+  px(c, x - 4, y + 24, w + 8, 16, '#7f1d1d');
+  px(c, x + 6, y + 12, w - 12, 14, '#991b1b');
+  px(c, x + 18, y + 3, w - 36, 11, '#b91c1c');
+  // Upturned eaves
+  px(c, x - 8, y + 20, 10, 5, '#450a0a');
+  px(c, x + w - 2, y + 20, 10, 5, '#450a0a');
+  // Gold roof ridge & trim
+  px(c, x + 18, y + 2, w - 36, 2, '#facc15');
+  px(c, x, y + 38, w, 3, '#eab308');
+  // Plaque with Chinese character
+  px(c, x + w / 2 - 16, y + 24, 32, 16, '#1e1b2e');
+  c.strokeStyle = '#facc15'; c.lineWidth = 2; c.strokeRect(x + w / 2 - 16, y + 24, 32, 16);
+  c.fillStyle = '#fde047'; c.font = 'bold 14px serif'; c.textAlign = 'center';
+  c.fillText('龜鳳虎龍麟'[k], x + w / 2, y + 37);
+}
+
+function drawTree(c, x, y, d, l) {
+  px(c, x + 8, y + 14, 8, 10, '#5c3a21');
+  px(c, x + 10, y + 16, 4, 8, '#3f2715');
+  px(c, x + 1, y + 4, 22, 13, d);
+  px(c, x + 4, y, 16, 17, d);
+  px(c, x + 4, y + 2, 8, 6, l);
+  px(c, x + 13, y + 8, 6, 5, l);
+}
+
+const SC = {};
+function sc(k, i) {
+  const key = k + i;
+  if (SC[key]) return SC[key];
+  const v = k === 'v', mw = v ? 38 : 30, mh = v ? 28 : 22;
+  const R = rnd(v ? 7 : i * 13 + 5), bm = v ? BV : B[i];
+  const g = new Uint8Array(mw * mh);
+  const set = (x, y, a) => { if (x >= 0 && y >= 0 && x < mw && y < mh) g[y * mw + x] = a; };
+  for (let y = 0; y < mh; y++) {
+    for (let x = 0; x < mw; x++) {
+      const e = x < 2 || y < 2 || x >= mw - 2 || y >= mh - 2;
+      if (e || ((x < 4 || y < 4 || x >= mw - 4 || y >= mh - 4) && R() < 0.5) || R() < (v ? 0.08 : 0.11)) g[y * mw + x] = 2;
+    }
+  }
+  const ents = [];
+  let start;
+  if (v) {
+    for (let x = 2; x < mw - 2; x++) for (let y = 7; y < 10; y++) set(x, y, 1);
+    for (let y = 9; y < mh - 2; y++) { set(18, y, 1); set(19, y, 1); }
+    for (let y = 13; y < 18; y++) for (let x = 6; x < 12; x++) if (!((x === 6 || x === 11) && (y === 13 || y === 17))) set(x, y, 3);
+    for (let y = 10; y < mh - 2; y++) for (let x = 2; x < mw - 2; x++) if (g[y * mw + x] === 2 && (Math.abs(x - 18.5) < 3 || Math.hypot(x - 27, y - 15) < 3)) g[y * mw + x] = 0;
+    for (let k = 0; k < 5; k++) {
+      const x0 = 3 + 7 * k;
+      for (let y = 2; y < 7; y++) for (let x = x0; x < x0 + 5; x++) set(x, y, 4);
+      for (let x = x0 - 1; x < x0 + 6; x++) set(x, 2, 0);
+      ents.push({ t: 'npc', i: k, x: (x0 + 2) * T + 12, y: 7 * T + 18 });
+    }
+    start = [18 * T + 24, 23 * T];
+  } else {
+    for (let n = 0; n < 3; n++) {
+      const bx = 3 + R() * 24 | 0, by = 3 + R() * 12 | 0;
+      for (let y = -1; y < 2; y++) for (let x = -2; x < 3; x++) set(bx + x, by + y, 3);
+    }
+    for (let y = 0; y < mh; y++) for (let x = 0; x < mw; x++) {
+      const px0 = 15 + Math.round(Math.sin(y * 0.7) * 2);
+      if (Math.hypot(x - 15, y - 8) < 4 || Math.hypot(x - 15, y - 19) < 3 || (y >= 8 && y <= 19 && Math.abs(x - px0) < 2))
+        if (y > 1 && y < mh - 2 && x > 1 && x < mw - 2) g[y * mw + x] = 0;
+    }
+    ents.push({ t: 'mon', i, x: 15 * T + 12, y: 8 * T + 18 });
+    start = [15 * T + 12, 19 * T + 12];
+  }
+
+  const bg = document.createElement('canvas');
+  bg.width = mw * T; bg.height = mh * T;
+  const c = bg.getContext('2d');
+  c.imageSmoothingEnabled = false;
+  const R2 = rnd(3);
+  for (let y = 0; y < mh; y++) {
+    for (let x = 0; x < mw; x++) {
+      const a = g[y * mw + x], X = x * T, Y = y * T;
+      c.fillStyle = a === 1 ? '#c9a66b' : a === 3 ? bm[4] : bm[0];
+      c.fillRect(X, Y, T, T);
+      c.fillStyle = a === 1 ? '#b08d57' : a === 3 ? 'rgba(255,255,255,0.28)' : bm[1];
+      for (let n = 0; n < 5; n++) {
+        c.fillRect(X + (R2() * 20 | 0), Y + (R2() * 20 | 0), a === 3 ? 5 : 3, a === 3 ? 2 : 3);
+      }
+      if (a === 1) { // stone path detail
+        c.strokeStyle = 'rgba(90,65,30,0.28)';
+        c.strokeRect(X + 1, Y + 1, T - 2, T - 2);
+      }
+      if (a === 2) drawTree(c, X, Y, bm[2], bm[3]);
+    }
+  }
+  if (v) {
+    for (let k = 0; k < 5; k++) drawHouse(c, (3 + 7 * k) * T, 3 * T, k);
+  }
+  return SC[key] = { k, i, mw, mh, g, bg, ents, start };
+}
+
+/* =========================================================
+   STATE, LOOP & RENDERING
+   ========================================================= */
+const p = { x: 0, y: 0, d: 0, mv: 0, fl: 0, ph: 0 };
+let S, st = 'title', cam = { x: 0, y: 0 }, tm = 0, last = 0, jx = 0, jy = 0;
+let sv = { c: [0, 0, 0, 0, 0], m: 0 };
+const keys = {};
+
+const save = () => { try { localStorage.setItem('tsk', JSON.stringify(sv)); } catch (e) {} };
+const loadS = () => { try { return JSON.parse(localStorage.getItem('tsk')); } catch (e) { return null; } };
+
+function enter(k, i) {
+  S = sc(k, i || 0);
+  const e = [...S.ents];
+  if (k === 'v' && sv.c[4]) e.push({ t: 'mouse', x: 27 * T + 12, y: 15 * T + 18 });
+  S.E = e;
+  p.x = S.start[0]; p.y = S.start[1];
+  $('#hm').style.display = k === 'z' ? '' : 'none';
+  hud();
+}
+function hud() {
+  $('#hq').textContent = M.map((m, i) => sv.c[i] ? m.ic : '❔').join(' ') + ' ' + (sv.m ? '🐭' : sv.c[4] ? '🐭!' : '') + ' · ' + (sv.m ? 'พิชิตครบแล้ว' : sv.c[4] ? 'ไปหาเสียงหนูที่ลานกลางหมู่บ้าน' : sv.c.slice(0, 4).every(x => x) ? 'ไปคุยกับท่านเฉิน (บ้านสุดขวา)' : 'คุยกับ NPC หน้าบ้านเพื่อรับเควส');
+}
+
+const solid = (x, y) => { const tx = Math.floor(x / T), ty = Math.floor(y / T); return tx < 0 || ty < 0 || tx >= S.mw || ty >= S.mh || S.g[ty * S.mw + tx] > 1; };
+const blocked = (x, y) => solid(x - 6, y) || solid(x + 6, y) || solid(x - 6, y - 8) || solid(x + 6, y - 8) || S.E.some(e => Math.abs(x - e.x) < 16 && Math.abs(y - e.y) < 11);
+
+function move(dt) {
+  let ix = (keys.d || keys.arrowright ? 1 : 0) - (keys.a || keys.arrowleft ? 1 : 0);
+  let iy = (keys.s || keys.arrowdown ? 1 : 0) - (keys.w || keys.arrowup ? 1 : 0);
+  if (!ix && !iy) { ix = jx; iy = jy; }
+  const l = Math.hypot(ix, iy);
+  p.mv = l > 0.05;
+  if (!p.mv) return;
+  if (l > 1) { ix /= l; iy /= l; }
+  const sp = 108 * dt;
+  const nx = p.x + ix * sp, ny = p.y + iy * sp;
+  if (!blocked(nx, p.y)) p.x = nx;
+  if (!blocked(p.x, ny)) p.y = ny;
+  p.d = Math.abs(iy) > Math.abs(ix) ? (iy < 0 ? 1 : 0) : 0;
+  if (ix) p.fl = ix < 0;
+  p.ph += dt * 10;
+}
+
+const near = () => {
+  let b = null, bd = 44;
+  S.E.forEach(e => { const d = Math.hypot(e.x - p.x, e.y - p.y); if (d < bd) { bd = d; b = e; } });
+  return b;
+};
+
+function draw() {
+  if (!S) return;
+  cam.x = Math.max(0, Math.min(S.mw * T - W, Math.round(p.x - W / 2)));
+  cam.y = Math.max(0, Math.min(S.mh * T - H, Math.round(p.y - H / 2 - 10)));
+  cx.drawImage(S.bg, -cam.x, -cam.y);
+
+  // Swaying red lanterns in village
+  if (S.k === 'v') {
+    for (let x = 4; x < S.mw - 3; x += 4) {
+      [10, 21].forEach(y => {
+        const lx = x * T + 12 - cam.x, ly = y * T + 2 - cam.y;
+        const sway = Math.sin(tm * 2.5 + x) * 2;
+        px(cx, lx - 1, ly, 2, 14, '#5c3a21');
+        px(cx, lx - 4 + sway, ly + 4, 8, 7, '#dc2626');
+        px(cx, lx - 2 + sway, ly + 5, 4, 5, '#fca5a5');
+        px(cx, lx - 2 + sway, ly + 11, 4, 2, '#facc15');
+      });
+    }
+  }
+
+  const nr = st === 'play' ? near() : null;
+  const L = S.E.map(e => ({ y: e.y, f: () => drawEnt(e, e === nr) }));
+  L.push({
+    y: p.y,
+    f: () => {
+      const x = Math.round(p.x - cam.x), y = Math.round(p.y - cam.y);
+      cx.fillStyle = 'rgba(0,0,0,0.32)';
+      cx.beginPath(); cx.ellipse(x, y - 1, 9, 4, 0, 0, Math.PI * 2); cx.fill();
+      const frame = p.mv ? (Math.floor(p.ph) % 2 ? 1 : 2) : 0;
+      const spr = p.d === 1 ? SP.heroB[frame] : SP.heroF[frame];
+      cx.save(); cx.translate(x, 0);
+      if (p.fl) cx.scale(-1, 1);
+      cx.drawImage(spr, -12, y - 30);
+      cx.restore();
+    }
+  });
+  L.sort((a, b) => a.y - b.y).forEach(o => o.f());
+
+  // Soft Chinese clouds drifting slowly
+  cx.fillStyle = 'rgba(255,250,235,0.12)';
+  for (let i = 0; i < 3; i++) {
+    const clX = ((tm * 12 + i * 160) % (W + 100)) - 50;
+    const clY = 22 + i * 38;
+    cx.fillRect(clX, clY, 46, 10);
+    cx.fillRect(clX + 8, clY - 6, 30, 8);
+  }
+
+  // Golden fireflies / ambient particles
+  for (let i = 0; i < 20; i++) {
+    const a = (Math.sin(tm * 1.4 + i * 5) + 1) / 2;
+    cx.globalAlpha = a * 0.85;
+    cx.fillStyle = i % 3 === 0 ? '#fde047' : i % 3 === 1 ? '#86efac' : '#ff9e70';
+    cx.fillRect(((i * 97 + Math.sin(tm + i) * 24) % W + W) % W | 0, ((i * 53 + Math.cos(tm * 0.7 + i) * 16) % H + H) % H | 0, 2, 2);
+  }
+  cx.globalAlpha = 1;
+
+  // Vignette
+  const gr = cx.createRadialGradient(W / 2, H / 2, H * 0.48, W / 2, H / 2, H * 1.05);
+  gr.addColorStop(0, 'rgba(0,0,0,0)');
+  gr.addColorStop(1, 'rgba(0,0,0,0.45)');
+  cx.fillStyle = gr; cx.fillRect(0, 0, W, H);
+}
+
+function drawEnt(e, hot) {
+  const x = Math.round(e.x - cam.x), y = Math.round(e.y - cam.y);
+  cx.fillStyle = 'rgba(0,0,0,0.34)';
+  let top;
+  if (e.t === 'npc') {
+    cx.beginPath(); cx.ellipse(x, y - 1, 9, 4, 0, 0, Math.PI * 2); cx.fill();
+    cx.drawImage(SP.npc[e.i], x - 12, y - 30);
+    top = y - 34;
+  } else {
+    const key = e.t === 'mouse' ? 'mouse' : M[e.i].sp;
+    const s = SP[key];
+    const bob = Math.sin(tm * 3.2) * 3;
+    const w = s.width * 1.15, h = s.height * 1.15;
+    cx.beginPath(); cx.ellipse(x, y - 1, w / 2.6, 6, 0, 0, Math.PI * 2); cx.fill();
+    // Aura glow for bosses / beasts
+    if (e.t === 'mouse' || e.i === 4) {
+      cx.fillStyle = `rgba(250, 204, 21, ${0.22 + 0.14 * Math.sin(tm * 4)})`;
+      cx.beginPath(); cx.arc(x, y - h / 2 + bob, w * 0.65, 0, Math.PI * 2); cx.fill();
+    }
+    cx.drawImage(s, x - w / 2, y - h + bob, w, h);
+    top = y - h - 4 + bob;
+  }
+  if (hot) {
+    px(cx, x - 7, top - 14, 14, 14, '#fef08a');
+    cx.strokeStyle = '#0f172a'; cx.lineWidth = 2; cx.strokeRect(x - 7, top - 14, 14, 14);
+    px(cx, x - 1, top - 11, 2, 5, '#dc2626');
+    px(cx, x - 1, top - 4, 2, 2, '#dc2626');
+  }
+}
+
+function loop(t) {
+  requestAnimationFrame(loop);
+  const dt = Math.min(0.05, (t - last) / 1000 || 0);
+  last = t; tm += dt;
+  if (st !== 'play') { jx = jy = 0; } else move(dt);
+  draw();
+}
+
+/* =========================================================
+   DIALOGUE, QUIZ & STORY FLOW
+   ========================================================= */
+let dq = [], dcb = null, dch = null, typ = null, ftx = '';
+function say(n, lines, cb, ch) {
+  dq = lines.slice(); dcb = cb; dch = ch; st = 'dlg';
+  document.body.classList.add('ui');
+  $('#dlg').style.display = 'block';
+  $('#dn').textContent = n;
+  nextL();
+}
+function nextL() {
+  clearInterval(typ); typ = null; $('#ch').innerHTML = '';
+  ftx = dq.shift(); let i = 0;
+  $('#dtx').textContent = ''; $('#nx').style.display = 'none'; sfx.tap();
+  typ = setInterval(() => { i += 2; $('#dtx').textContent = ftx.slice(0, i); if (i >= ftx.length) fin(); }, 22);
+}
+function fin() {
+  clearInterval(typ); typ = null; $('#dtx').textContent = ftx;
+  if (!dq.length && dch) {
+    $('#ch').innerHTML = '';
+    dch.forEach(([l, f]) => {
+      const b = document.createElement('button'); b.className = 'bt'; b.textContent = l;
+      b.onclick = e => { e.stopPropagation(); closeD(0); f(); };
+      $('#ch').appendChild(b);
+    });
+  } else $('#nx').style.display = 'block';
+}
+function adv() { if (typ) { fin(); return; } if (dq.length) { nextL(); return; } if (!dch) closeD(1); }
+function closeD(cb) { $('#dlg').style.display = 'none'; document.body.classList.remove('ui'); st = 'play'; if (cb && dcb) dcb(); }
+$('#dlg').onclick = adv;
+
+function quiz(qs, need, title, done) {
+  st = 'quiz'; document.body.classList.add('ui'); $('#qz').style.display = 'flex';
+  let i = 0, ok = 0; show();
+  function show() {
+    const q = qs[i], o = shuf(q.slice(1));
+    $('#qb').innerHTML = `<div class=qh><span>${title}</span><span>ข้อ ${i + 1}/${qs.length} · ถูก ${ok} (ต้อง ≥ ${need})</span></div><div class=qq>${q[0]}</div>` + o.map((t, k) => `<button class="bt an" data-t="${t}">${k + 1}. ${t}</button>`).join('') + `<div class=bar><i style="width:${i / qs.length * 100}%"></i></div>`;
+    $('#qb').querySelectorAll('.an').forEach(b => b.onclick = () => pick(b, q[1]));
+  }
+  function pick(b, c) {
+    const bs = [...$('#qb').querySelectorAll('.an')];
+    bs.forEach(x => { x.disabled = true; if (x.dataset.t === c) x.style.background = '#16a34a'; });
+    const g = b.dataset.t === c;
+    if (!g) b.style.background = '#dc2626';
+    g ? (ok++, sfx.ok()) : sfx.no();
+    setTimeout(() => { i++; i < qs.length ? show() : fin(); }, 950);
+  }
+  function fin() {
+    const ps = ok >= need; ps ? sfx.win() : sfx.no();
+    $('#qb').style.textAlign = 'center';
+    $('#qb').innerHTML = `<h1>${ps ? '🎉 ผ่าน!' : '💦 ยังไม่ผ่าน'}</h1><div class=qq>ตอบถูก ${ok}/${qs.length} ข้อ (ต้องถูกอย่างน้อย ${need})</div><button class="bt" id="qd">ต่อไป</button>`;
+    $('#qd').onclick = () => { $('#qz').style.display = 'none'; $('#qb').style.textAlign = ''; st = 'play'; document.body.classList.remove('ui'); done(ps, ok); };
+  }
+}
+
+async function go(fn, after) { st = 'fade'; $('#fd').style.opacity = 1; sfx.warp(); await sl(480); fn(); await sl(80); $('#fd').style.opacity = 0; await sl(380); st = 'play'; after && after(); }
+const home = () => go(() => { enter('v'); music('v'); }, 0);
+
+function teach(i) {
+  const m = M[i];
+  say(m.npc, [`ภารกิจ: ${m.n} ที่ ${m.zone} ก่อความวุ่นวายอยู่!`, `หัวข้อ “${m.topic}” — ฟังสรุปให้ดีก่อนไปนะ`, ...TX[i]], null, [
+    ['ออกเดินทาง!', () => go(() => { enter('z', i); music('z'); }, () => say('ระบบ', [`ถึง${m.zone}แล้ว! เดินไปหา${m.n}ตรงกลางพื้นที่ แล้วกดปุ่ม A`]))],
+    ['ฟังอีกครั้ง', () => teach(i)],
+    ['ไว้ก่อน', () => {}]
+  ]);
+}
+function talk(i) {
+  const m = M[i];
+  if (sv.c[i]) return say(m.npc, [`ขอบใจที่จับ${m.n}ได้! เรื่อง “${m.topic}” เจ้าเข้าใจดีแล้ว`], null, [['ทบทวนสรุป', () => say(m.npc, TX[i], null, [['ขอบคุณ', () => {}]])], ['ไว้ก่อน', () => {}]]);
+  if (i === 4 && !sv.c.slice(0, 4).every(x => x)) return say(m.npc, ['กิเลนทองจะปรากฏต่อผู้ที่จับสัตว์เทพทั้งสี่ได้แล้วเท่านั้น', 'ไปหาผู้รู้ทั้งสี่ก่อนนะ']);
+  teach(i);
+}
+function fight(i) {
+  const m = M[i]; music('q');
+  say(m.n, [i === 4 ? 'ข้าคือผู้พิทักษ์ป่า! ตอบให้ถูก 3 ใน 5 ข้อ ข้าจึงยอมให้เจ้าจับ!' : 'โฮก! ตอบคำถาม 5 ข้อ ถูกอย่างน้อย 3 ข้อ ข้าจะยอมให้จับ!'], () =>
+    quiz(Q[i], 3, m.n, (ps, ok) => {
+      if (ps) { sv.c[i] = 1; save(); say('ระบบ', [`🎉 จับ${m.n}ได้สำเร็จ!`, i === 4 ? 'ได้ยินเสียงหนูกระซิบจากลานกลางหมู่บ้าน... ไปดูสิ!' : 'กลับหมู่บ้านไปรับเควสต่อไป'], home); }
+      else say('ระบบ', [`${m.n}หนีไปแล้ว... ตอบถูกแค่ ${ok} ข้อ`, 'กลับไปฟังสรุปจาก NPC แล้วลองใหม่!'], home);
+    })
+  );
+}
+function mouse() {
+  const qs = shuf(Q.flatMap(a => shuf(a).slice(0, 2))); music('q');
+  say('หนูแว่น 🐭', ['ฮึ่ม... เจ้ามาถึงที่นี่ได้ ข้ามีคำถามรวมทุกเรื่อง 10 ข้อ ต้องถูก 7 ข้อขึ้นไป!'], () =>
+    quiz(qs, 7, 'หนูแว่น (บอสลับ)', (ps) => {
+      if (ps) { sv.m = 1; save(); hud(); music('v'); $('#en').style.display = 'flex'; }
+      else say('หนูแว่น 🐭', ['ยังไม่แน่นพอ! ไปทบทวนกับ NPC แล้วกลับมา'], () => music('v'));
+    })
+  );
+}
+function act() { ac(); if (st === 'dlg') return adv(); if (st !== 'play' || !S) return; const e = near(); if (!e) return; e.t === 'npc' ? talk(e.i) : e.t === 'mon' ? fight(e.i) : mouse(); }
+
+/* =========================================================
+   INPUT & UI CONTROLS
+   ========================================================= */
+const book = $('#book');
+addEventListener('keydown', e => {
+  const k = e.key.toLowerCase();
+  if (k === 'escape' && book.classList.contains('open')) { book.classList.remove('open'); return; }
+  if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
+  if (st === 'quiz' && k >= '1' && k <= '4') { const b = [...document.querySelectorAll('#qb .an')][k - 1]; if (b && !b.disabled) b.click(); return; }
+  if (['e', ' ', 'enter'].includes(k) && !e.repeat) act();
+  keys[k] = 1;
+});
+addEventListener('keyup', e => delete keys[e.key.toLowerCase()]);
+addEventListener('blur', () => { for (const k in keys) delete keys[k]; });
+
+const jo = $('#joy'), kn = $('#kn'); let jid = null;
+function jm(e) {
+  const r = jo.getBoundingClientRect(), R = r.width / 2;
+  let dx = e.clientX - r.left - R, dy = e.clientY - r.top - R;
+  const m = Math.hypot(dx, dy);
+  if (m > R) { dx *= R / m; dy *= R / m; }
+  kn.style.transform = `translate(${dx}px,${dy}px)`;
+  jx = dx / R; jy = dy / R;
+  if (Math.hypot(jx, jy) < 0.2) jx = jy = 0;
+}
+jo.addEventListener('pointerdown', e => { jid = e.pointerId; jo.setPointerCapture(jid); jm(e); ac(); });
+jo.addEventListener('pointermove', e => { if (e.pointerId === jid) jm(e); });
+const je = e => { if (e.pointerId === jid) { jid = null; jx = jy = 0; kn.style.transform = ''; } };
+jo.addEventListener('pointerup', je); jo.addEventListener('pointercancel', je);
+
+$('#ba').addEventListener('pointerdown', e => { e.preventDefault(); act(); });
+$('#mt').onclick = () => { ac(); mute = !mute; master.gain.value = mute ? 0 : 0.45; $('#mt').textContent = mute ? '🔇' : '🔊'; };
+$('#hm').onclick = () => { if (st === 'play') say('ระบบ', ['กลับหมู่บ้านตอนนี้ไหม?'], null, [['กลับ', home], ['อยู่ต่อ', () => {}]]); };
+$('#eb').onclick = () => { $('#en').style.display = 'none'; };
+$('#booktoggle').onclick = () => book.classList.toggle('open');
+$('#bookclose').onclick = () => book.classList.remove('open');
+
+function begin(intro) {
+  ac(); $('#ti').style.display = 'none'; enter('v'); music('v'); hud(); st = 'play';
+  if (intro) say('ผู้ใหญ่บ้าน', ['ยินดีต้อนรับ ผู้กล้า! ป่าดงดิบรอบหมู่บ้านวุ่นวาย เพราะสัตว์เทพทั้งสี่หลุดออกจากศาล', 'ไปคุยกับผู้รู้หน้าบ้านทั้งห้าหลัง พวกเขาจะสอนความรู้ก่อนส่งเจ้าไปจับสัตว์เทพ', 'เดินด้วย WASD หรือจอยซ้าย เข้าใกล้คนแล้วกดปุ่ม A / E เพื่อคุย']);
+}
+const old = loadS();
+if (old && old.c && old.c.some(x => x)) { $('#lb').style.display = ''; $('#lb').onclick = () => { sv = old; begin(0); }; }
+$('#sb').onclick = () => { sv = { c: [0, 0, 0, 0, 0], m: 0 }; save(); begin(1); };
+
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
