@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<title>ตำนานสัตว์เทพ: ผจญภัยพิชิตสถิติ (Enhanced Visual Edition)</title>
+<title>ตำนานสัตว์เทพ: ผจญภัยพิชิตสถิติ</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -83,7 +83,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   z-index: 4;
 }
 #hud > * { pointer-events: auto; }
-.hb { padding: 6px 12px; font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.hb { padding: 6px 12px; font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; max-width: 66vw; }
 
 /* Dialogue */
 #dlg {
@@ -253,7 +253,7 @@ body.ui #joy, body.ui #ba { display: none; }
   <!-- HUD -->
   <div id="hud">
     <div class="box hb" id="hq"></div>
-    <div style="display:flex;gap:6px;">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
       <button class="bt" id="hm" style="display:none">🏠 กลับหมู่บ้าน</button>
       <button class="bt" id="booktoggle" title="เปิด/ปิดคัมภีร์สูตร">📜 คัมภีร์</button>
       <button class="bt" id="mt" title="เปิด/ปิดเสียง">🔊</button>
@@ -262,7 +262,7 @@ body.ui #joy, body.ui #ba { display: none; }
 
   <!-- Mobile Controls -->
   <div id="joy"><div id="kn"></div></div>
-  <button id="ba">A</button>
+  <button id="ba" aria-label="คุยหรือโต้ตอบ">A</button>
 
   <!-- Dialogue Box -->
   <div id="dlg" class="box">
@@ -288,7 +288,7 @@ body.ui #joy, body.ui #ba { display: none; }
   <div id="ti" style="display:flex">
     <div class="pn box">
       <h1>ตำนานสัตว์เทพ</h1>
-      <p style="margin:0;color:#d6f5e3;font-weight:700;">ผจญภัยพิชิตสถิติ · Enhanced Visual Edition</p>
+      <p style="margin:0;color:#d6f5e3;font-weight:700;">ผจญภัยพิชิตสถิติ · จับสัตว์เทพด้วยความรู้</p>
       <div class="title-beasts" id="title-preview"></div>
       <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
         <button class="bt" id="sb">▶ เริ่มผจญภัย</button>
@@ -340,7 +340,7 @@ body.ui #joy, body.ui #ba { display: none; }
 /* =========================================================
    SETUP & UTILITIES
    ========================================================= */
-const W = 400, H = 264, T = 24;
+const W = 320, H = 224, T = 16;
 const $ = s => document.querySelector(s);
 const cv = $('#c'), cx = cv.getContext('2d');
 cv.width = W; cv.height = H;
@@ -367,7 +367,6 @@ function px(g, x, y, w, h, col) {
 /* =========================================================
    HIGH-DETAIL PIXEL ART SPRITES (Hero, 5 NPCs, 6 Beasts)
    ========================================================= */
-// Hero: brown hair, grey shirt, blue jeans, brown boots, holding scroll (24x32)
 function makeHero(facingBack = false, step = 0) {
   return mkCanvas(24, 32, g => {
     const legOff = step === 1 ? 2 : step === 2 ? -2 : 0;
@@ -385,7 +384,7 @@ function makeHero(facingBack = false, step = 0) {
     px(g, 6, 13, 12, 7, '#64748b');
     px(g, 7, 14, 10, 5, '#7c8ea0');
     px(g, 6, 13, 12, 1, '#475569');
-    px(g, 8, 13, 2, 7, '#78350f'); // satchel strap
+    px(g, 8, 13, 2, 7, '#78350f');
     // Arms
     px(g, 3, 14, 3, 6, '#f2c9a0');
     px(g, 18, 14, 3, 6, '#f2c9a0');
@@ -398,7 +397,7 @@ function makeHero(facingBack = false, step = 0) {
     px(g, 6, 4, 12, 10, '#f2c9a0');
     px(g, 5, 5, 1, 7, '#3b1f14');
     px(g, 18, 5, 1, 7, '#3b1f14');
-    // Hair (layered brown)
+    // Layered brown hair
     px(g, 5, 2, 14, 5, '#5c2e1c');
     px(g, 6, 1, 12, 2, '#7c3f25');
     px(g, 4, 4, 2, 4, '#4a2415');
@@ -407,15 +406,12 @@ function makeHero(facingBack = false, step = 0) {
       px(g, 6, 4, 12, 8, '#5c2e1c');
       px(g, 7, 5, 10, 4, '#7c3f25');
     } else {
-      // Hair bangs
       px(g, 6, 5, 3, 2, '#5c2e1c');
       px(g, 11, 5, 4, 2, '#5c2e1c');
-      // Eyes
       px(g, 8, 8, 2, 3, '#1e293b');
       px(g, 14, 8, 2, 3, '#1e293b');
       px(g, 8, 8, 1, 1, '#ffffff');
       px(g, 14, 8, 1, 1, '#ffffff');
-      // Blush & smile
       px(g, 7, 11, 2, 1, '#f4978e');
       px(g, 15, 11, 2, 1, '#f4978e');
       px(g, 11, 11, 2, 1, '#b5655d');
@@ -423,36 +419,30 @@ function makeHero(facingBack = false, step = 0) {
   });
 }
 
-// 5 Ancient Chinese Village NPCs (24x32)
 function makeNPC(idx) {
   const palettes = [
-    { robe: '#15803d', trim: '#facc15', hair: '#e2e8f0', beard: true, hat: 'scholar' }, // ลุงหลี่ (green)
-    { robe: '#b91c1c', trim: '#fde047', hair: '#1e1b2e', pin: true, hat: 'bun' },       // เจ๊เหม่ย (red)
-    { robe: '#0369a1', trim: '#bae6fd', hair: '#334155', hat: 'band' },                // เสี่ยวหู่ (blue)
-    { robe: '#475569', trim: '#e2e8f0', hair: '#cbd5e1', beard: true, hat: 'sage' },   // อาจารย์หลง (grey)
-    { robe: '#b45309', trim: '#fef08a', hair: '#f8fafc', beard: true, hat: 'crown' }   // ท่านเฉิน (gold)
+    { robe: '#15803d', trim: '#facc15', hair: '#e2e8f0', beard: true, hat: 'scholar' }, // ลุงหลี่
+    { robe: '#b91c1c', trim: '#fde047', hair: '#1e1b2e', pin: true, hat: 'bun' },       // เจ๊เหม่ย
+    { robe: '#0369a1', trim: '#bae6fd', hair: '#334155', hat: 'band' },                // เสี่ยวหู่
+    { robe: '#475569', trim: '#e2e8f0', hair: '#cbd5e1', beard: true, hat: 'sage' },   // อาจารย์หลง
+    { robe: '#b45309', trim: '#fef08a', hair: '#f8fafc', beard: true, hat: 'crown' }   // ท่านเฉิน
   ];
   const p = palettes[idx];
   return mkCanvas(24, 32, g => {
-    // Shoes
     px(g, 7, 29, 4, 2, '#1f2937');
     px(g, 13, 29, 4, 2, '#1f2937');
-    // Traditional robe
     px(g, 5, 14, 14, 15, p.robe);
     px(g, 6, 13, 12, 16, p.robe);
-    px(g, 11, 14, 2, 15, p.trim); // center trim
-    px(g, 5, 22, 14, 2, p.trim);  // sash
-    px(g, 6, 14, 12, 2, p.trim);  // collar
-    // Wide sleeves
+    px(g, 11, 14, 2, 15, p.trim);
+    px(g, 5, 22, 14, 2, p.trim);
+    px(g, 6, 14, 12, 2, p.trim);
     px(g, 3, 15, 3, 8, p.robe);
     px(g, 18, 15, 3, 8, p.robe);
     px(g, 3, 22, 3, 2, '#f2c9a0');
     px(g, 18, 22, 3, 2, '#f2c9a0');
-    // Head
     px(g, 6, 5, 12, 9, '#f2c9a0');
     px(g, 8, 8, 2, 2, '#1e293b');
     px(g, 14, 8, 2, 2, '#1e293b');
-    // Hair & accessories
     px(g, 5, 3, 14, 4, p.hair);
     if (p.beard) {
       px(g, 9, 12, 6, 5, p.hair);
@@ -478,10 +468,8 @@ function makeNPC(idx) {
   });
 }
 
-// 1. Black Tortoise (Blue-gold shell, emerald body with spots) 48x40
 function makeTortoise() {
   return mkCanvas(48, 40, g => {
-    // Flippers/legs
     px(g, 8, 28, 8, 9, '#0f766e');
     px(g, 10, 29, 4, 6, '#5eead4');
     px(g, 12, 31, 2, 2, '#042f2e');
@@ -489,63 +477,50 @@ function makeTortoise() {
     px(g, 28, 27, 6, 8, '#2dd4bf');
     px(g, 30, 30, 2, 2, '#042f2e');
     px(g, 31, 33, 2, 2, '#042f2e');
-    // Tail
     px(g, 2, 24, 6, 4, '#0f766e');
     px(g, 1, 25, 3, 2, '#5eead4');
-    // Head & Neck
     px(g, 34, 14, 10, 10, '#14b8a6');
     px(g, 37, 10, 9, 8, '#2dd4bf');
     px(g, 38, 9, 7, 2, '#5eead4');
-    px(g, 42, 12, 2, 2, '#0f172a'); // eye
+    px(g, 42, 12, 2, 2, '#0f172a');
     px(g, 43, 12, 1, 1, '#ffffff');
-    // Neck stripe
     px(g, 33, 18, 7, 2, '#fde047');
-    // Shell dome (vibrant blue + gold hex grid)
     px(g, 8, 12, 26, 16, '#0284c7');
     px(g, 11, 9, 20, 4, '#0ea5e9');
     px(g, 14, 7, 14, 3, '#38bdf8');
     px(g, 6, 18, 29, 8, '#0369a1');
-    // Gold geometric shell borders
     px(g, 8, 24, 27, 2, '#facc15');
     px(g, 12, 13, 2, 12, '#facc15');
     px(g, 20, 9, 2, 16, '#facc15');
     px(g, 28, 13, 2, 12, '#facc15');
     px(g, 10, 15, 22, 2, '#fde047');
     px(g, 14, 20, 14, 2, '#fde047');
-    // Highlights
     px(g, 14, 11, 4, 2, '#7dd3fc');
     px(g, 22, 11, 4, 2, '#7dd3fc');
   });
 }
 
-// 2. Phoenix (Blazing red-orange-gold wings + crown flame) 48x44
 function makePhoenix() {
   return mkCanvas(48, 44, g => {
-    // Crown flame above head
     px(g, 21, 1, 6, 10, '#ea580c');
     px(g, 22, 0, 4, 8, '#f97316');
     px(g, 23, 3, 2, 6, '#fde047');
-    // Left Wing
     px(g, 2, 8, 14, 6, '#991b1b');
     px(g, 4, 12, 14, 8, '#dc2626');
     px(g, 6, 18, 14, 8, '#ea580c');
     px(g, 8, 10, 6, 12, '#f59e0b');
     px(g, 3, 9, 4, 14, '#facc15');
-    // Right Wing
     px(g, 32, 8, 14, 6, '#991b1b');
     px(g, 30, 12, 14, 8, '#dc2626');
     px(g, 28, 18, 14, 8, '#ea580c');
     px(g, 34, 10, 6, 12, '#f59e0b');
     px(g, 41, 9, 4, 14, '#facc15');
-    // Tail feathers
     px(g, 18, 28, 12, 11, '#b91c1c');
     px(g, 20, 30, 8, 12, '#f97316');
     px(g, 22, 32, 4, 11, '#fde047');
-    // Body & Chest
     px(g, 18, 14, 12, 16, '#ea580c');
     px(g, 20, 17, 8, 11, '#facc15');
     px(g, 22, 19, 4, 7, '#fef08a');
-    // Head & Beak
     px(g, 19, 10, 10, 7, '#dc2626');
     px(g, 20, 12, 2, 2, '#0f172a');
     px(g, 26, 12, 2, 2, '#0f172a');
@@ -555,84 +530,67 @@ function makePhoenix() {
   });
 }
 
-// 3. White Tiger (Crisp white fur, bold black stripes, blue eyes, curled tail) 48x40
 function makeTiger() {
   return mkCanvas(48, 40, g => {
-    // Curled Tail
     px(g, 8, 4, 16, 3, '#f8fafc');
     px(g, 6, 6, 4, 10, '#f8fafc');
     px(g, 8, 14, 10, 3, '#f8fafc');
     px(g, 22, 6, 3, 5, '#0f172a');
     px(g, 12, 4, 2, 3, '#0f172a');
     px(g, 6, 10, 4, 2, '#0f172a');
-    // Body
     px(g, 10, 16, 26, 14, '#ffffff');
     px(g, 12, 14, 22, 16, '#f1f5f9');
-    px(g, 10, 26, 7, 10, '#e2e8f0'); // back leg
-    px(g, 22, 26, 8, 12, '#ffffff'); // front paw
-    px(g, 23, 35, 6, 2, '#0f172a');  // claws
-    // Black stripes
+    px(g, 10, 26, 7, 10, '#e2e8f0');
+    px(g, 22, 26, 8, 12, '#ffffff');
+    px(g, 23, 35, 6, 2, '#0f172a');
     px(g, 13, 16, 2, 7, '#0f172a');
     px(g, 17, 15, 2, 9, '#0f172a');
     px(g, 21, 16, 2, 8, '#0f172a');
     px(g, 12, 28, 3, 2, '#0f172a');
     px(g, 23, 29, 4, 2, '#0f172a');
-    // Head
     px(g, 24, 11, 18, 16, '#ffffff');
-    px(g, 23, 9, 4, 4, '#0f172a'); // left ear
-    px(g, 39, 9, 4, 4, '#0f172a'); // right ear
+    px(g, 23, 9, 4, 4, '#0f172a');
+    px(g, 39, 9, 4, 4, '#0f172a');
     px(g, 25, 10, 2, 2, '#f8fafc');
     px(g, 40, 10, 2, 2, '#f8fafc');
-    // Forehead stripes
     px(g, 31, 12, 4, 2, '#0f172a');
     px(g, 32, 15, 2, 2, '#0f172a');
-    // Bright blue eyes
     px(g, 28, 17, 3, 2, '#0ea5e9');
     px(g, 35, 17, 3, 2, '#0ea5e9');
     px(g, 29, 17, 1, 1, '#ffffff');
     px(g, 36, 17, 1, 1, '#ffffff');
-    // Cheek stripes & snout
     px(g, 25, 20, 3, 2, '#0f172a');
     px(g, 38, 20, 3, 2, '#0f172a');
-    px(g, 31, 20, 4, 2, '#f472b6'); // nose
+    px(g, 31, 20, 4, 2, '#f472b6');
     px(g, 30, 23, 6, 3, '#0f172a');
-    px(g, 31, 24, 4, 2, '#fb7185'); // mouth
+    px(g, 31, 24, 4, 2, '#fb7185');
   });
 }
 
-// 4. Celestial Dragon (Gold/red/white scales, teal mane, holding gold ingot, fire breath) 48x44
 function makeDragon() {
   return mkCanvas(48, 44, g => {
-    // Teal mane
     px(g, 6, 8, 12, 20, '#0f766e');
     px(g, 4, 12, 8, 14, '#14b8a6');
     px(g, 8, 6, 10, 8, '#2dd4bf');
-    // S-curved Dragon Body (red & white & gold scales)
     px(g, 10, 20, 16, 20, '#dc2626');
     px(g, 12, 22, 12, 16, '#facc15');
     px(g, 14, 24, 4, 4, '#ffffff');
     px(g, 18, 28, 4, 4, '#ffffff');
     px(g, 14, 32, 4, 4, '#dc2626');
     px(g, 10, 36, 18, 6, '#b91c1c');
-    // Golden Ingot in claw
     px(g, 3, 28, 10, 6, '#eab308');
     px(g, 5, 26, 6, 4, '#fef08a');
-    // Head
     px(g, 14, 6, 18, 12, '#eab308');
     px(g, 16, 8, 14, 8, '#fde047');
-    px(g, 18, 12, 12, 6, '#7f1d1d'); // open mouth
-    px(g, 20, 15, 3, 2, '#ffffff'); // fangs
-    // Horns & Red Cap
+    px(g, 18, 12, 12, 6, '#7f1d1d');
+    px(g, 20, 15, 3, 2, '#ffffff');
     px(g, 10, 2, 6, 5, '#fef08a');
     px(g, 22, 1, 8, 5, '#dc2626');
     px(g, 21, 4, 10, 2, '#064e3b');
-    // Glowing cyan eye
     px(g, 22, 8, 4, 3, '#22d3ee');
     px(g, 23, 7, 2, 5, '#ffffff');
-    // Whisker
     px(g, 30, 8, 4, 2, '#fef08a');
     px(g, 32, 6, 3, 2, '#ffffff');
-    // Sparkling fire breath
     px(g, 30, 14, 14, 10, '#f97316');
     px(g, 34, 16, 12, 8, '#ec4899');
     px(g, 36, 15, 4, 4, '#fef08a');
@@ -640,72 +598,56 @@ function makeDragon() {
   });
 }
 
-// 5. Golden Qilin (Final Boss - Radiant gold body, flame mane & tail) 48x44
 function makeQilin() {
   return mkCanvas(48, 44, g => {
-    // Flame tail
     px(g, 4, 18, 8, 12, '#f97316');
     px(g, 5, 16, 6, 10, '#facc15');
     px(g, 6, 14, 4, 6, '#fef08a');
-    // Golden Legs
     px(g, 12, 28, 5, 12, '#ca8a04');
     px(g, 20, 29, 5, 11, '#eab308');
     px(g, 28, 28, 5, 12, '#ca8a04');
     px(g, 34, 29, 5, 11, '#eab308');
-    // Hooves (fiery)
     px(g, 11, 38, 6, 3, '#b45309');
     px(g, 19, 38, 6, 3, '#b45309');
     px(g, 27, 38, 6, 3, '#b45309');
     px(g, 33, 38, 6, 3, '#b45309');
-    // Radiant Body
     px(g, 10, 18, 26, 12, '#eab308');
     px(g, 12, 19, 22, 9, '#facc15');
     px(g, 14, 21, 16, 5, '#fef08a');
-    // Flame Mane
     px(g, 24, 8, 10, 12, '#f59e0b');
     px(g, 26, 6, 8, 8, '#fde047');
-    // Majestic Head & Antlers
     px(g, 30, 8, 14, 11, '#eab308');
     px(g, 32, 10, 10, 8, '#fde047');
-    px(g, 34, 2, 3, 7, '#fef08a'); // antler
+    px(g, 34, 2, 3, 7, '#fef08a');
     px(g, 39, 3, 3, 6, '#fef08a');
-    px(g, 38, 12, 3, 2, '#0f172a'); // eye
+    px(g, 38, 12, 3, 2, '#0f172a');
     px(g, 39, 12, 1, 1, '#ffffff');
   });
 }
 
-// 6. Glasses Mouse (Secret Boss - Teal-grey mouse, giant round orange-gold glasses, holding cheese) 40x40
 function makeMouse() {
   return mkCanvas(40, 40, g => {
-    // Curled tail
     px(g, 30, 28, 7, 2, '#b45309');
     px(g, 35, 22, 2, 8, '#b45309');
     px(g, 31, 20, 6, 2, '#b45309');
-    // Big round ears
     px(g, 6, 4, 12, 12, '#5f9ea0');
     px(g, 22, 4, 12, 12, '#5f9ea0');
     px(g, 24, 6, 8, 8, '#d97706');
-    // Body & Head
     px(g, 10, 12, 20, 22, '#64b5b5');
     px(g, 12, 10, 16, 22, '#7fd6d6');
-    // Feet
     px(g, 12, 34, 5, 3, '#b45309');
     px(g, 23, 34, 5, 3, '#b45309');
-    // Cheese held in paws
     px(g, 16, 26, 8, 6, '#facc15');
     px(g, 18, 25, 4, 2, '#fef08a');
     px(g, 15, 27, 3, 4, '#d97706');
     px(g, 22, 27, 3, 4, '#d97706');
-    // Giant round glasses (orange-gold frame)
     px(g, 4, 14, 13, 12, '#d97706');
     px(g, 21, 14, 13, 12, '#d97706');
     px(g, 17, 19, 4, 2, '#d97706');
-    // Glass lenses
     px(g, 6, 16, 9, 8, '#dcfce7');
     px(g, 23, 16, 9, 8, '#dcfce7');
     px(g, 7, 17, 3, 3, '#fef9c3');
     px(g, 24, 17, 3, 3, '#fef9c3');
-    // Pupils
     px(g, 10, 19, 3, 3, '#0f172a');
     px(g, 27, 19, 3, 3, '#0f172a');
     px(g, 11, 19, 1, 1, '#ffffff');
@@ -736,9 +678,9 @@ const SP = {
 });
 
 /* =========================================================
-   GAME DATA (Preserved from spirit_beasts_village_enhanced.html)
+   GAME DATA
    ========================================================= */
-const BV = ['#3d8b3a', '#2f7a32', '#1e5e2c', '#4ade80', '#2b95d6'];
+const BV = ['#3d8b3a', '#2f7a32', '#1e5e2c', '#4caf50', '#2b95d6'];
 const B = [
   ['#2c5a4c', '#244b3f', '#173d33', '#2a7a5a', '#2d6aa8'],
   ['#5a2a22', '#7a3328', '#3a1a14', '#a84a2a', '#ff7a1a'],
@@ -841,50 +783,82 @@ const sfx = {
 };
 
 /* =========================================================
-   WORLD & ENHANCED CHINESE VILLAGE / DUNGEON RENDERING
+   WORLD: CHINESE HOUSES & ANCIENT TWISTED GREEN TREE
    ========================================================= */
-function drawHouse(c, x, y, k) {
-  const w = T * 5, h = T * 4;
-  // Stone foundation
-  px(c, x + 6, y + h - 10, w - 12, 10, '#64748b');
-  px(c, x + 8, y + h - 8, w - 16, 4, '#94a3b8');
-  // Plaster walls
-  px(c, x + 10, y + 38, w - 20, h - 46, '#e8dcc0');
-  // Dark wood pillars
-  [10, 38, w - 42, w - 14].forEach(ox => px(c, x + ox, y + 38, 6, h - 46, '#4a1d1f'));
-  // Windows
-  px(c, x + 20, y + 50, 14, 14, '#1e3a46');
-  px(c, x + 22, y + 52, 10, 10, '#fde68a');
-  px(c, x + w - 34, y + 50, 14, 14, '#1e3a46');
-  px(c, x + w - 32, y + 52, 10, 10, '#fde68a');
-  // Door
-  px(c, x + w / 2 - 11, y + 50, 22, h - 58, '#7f1d1d');
-  px(c, x + w / 2 - 9, y + 52, 18, h - 62, '#991b1b');
-  px(c, x + w / 2 + 5, y + 66, 3, 3, '#facc15');
-  // Curved Chinese roof (dark crimson/black tiles)
-  px(c, x - 4, y + 24, w + 8, 16, '#7f1d1d');
-  px(c, x + 6, y + 12, w - 12, 14, '#991b1b');
-  px(c, x + 18, y + 3, w - 36, 11, '#b91c1c');
-  // Upturned eaves
-  px(c, x - 8, y + 20, 10, 5, '#450a0a');
-  px(c, x + w - 2, y + 20, 10, 5, '#450a0a');
-  // Gold roof ridge & trim
-  px(c, x + 18, y + 2, w - 36, 2, '#facc15');
-  px(c, x, y + 38, w, 3, '#eab308');
-  // Plaque with Chinese character
-  px(c, x + w / 2 - 16, y + 24, 32, 16, '#1e1b2e');
-  c.strokeStyle = '#facc15'; c.lineWidth = 2; c.strokeRect(x + w / 2 - 16, y + 24, 32, 16);
-  c.fillStyle = '#fde047'; c.font = 'bold 14px serif'; c.textAlign = 'center';
-  c.fillText('龜鳳虎龍麟'[k], x + w / 2, y + 37);
+function house(c, x, y, k) {
+  c.fillStyle = '#7a7f85'; c.fillRect(x + 4, y + 56, 72, 8);
+  c.fillStyle = '#e8dcc0'; c.fillRect(x + 6, y + 26, 68, 32);
+  c.fillStyle = '#6d2b1f'; [6, 26, 50, 72].forEach(o => c.fillRect(x + o - 2, y + 26, 4, 32));
+  c.fillStyle = '#2b4a52'; c.fillRect(x + 12, y + 36, 10, 10); c.fillRect(x + 58, y + 36, 10, 10);
+  c.fillStyle = '#8e2418'; c.fillRect(x + 34, y + 36, 12, 22);
+  c.fillStyle = '#f2c14e'; c.fillRect(x + 43, y + 48, 2, 3);
+  c.fillStyle = '#b3261e'; c.fillRect(x, y + 14, 80, 14);
+  c.fillStyle = '#c6392c'; c.fillRect(x + 6, y + 6, 68, 10);
+  c.fillStyle = '#d9503f'; c.fillRect(x + 14, y, 52, 8);
+  c.fillRect(x - 3, y + 11, 7, 4); c.fillRect(x + 76, y + 11, 7, 4);
+  c.fillStyle = '#8a1b15'; [19, 23, 10, 3].forEach((o, i) => c.fillRect(x + (i > 1 ? 10 : 2), y + o, i > 1 ? 60 : 76, 1));
+  c.fillStyle = '#e0b43a'; c.fillRect(x, y + 27, 80, 2);
+  c.fillStyle = '#e53935'; c.fillRect(x + 8, y + 30, 4, 6); c.fillRect(x + 68, y + 30, 4, 6);
+  c.fillStyle = '#1a1326'; c.fillRect(x + 30, y + 14, 20, 12);
+  c.fillStyle = '#f2c14e'; c.font = 'bold 11px serif'; c.textAlign = 'center';
+  c.fillText('龜鳳虎龍麟'[k], x + 40, y + 24);
 }
 
-function drawTree(c, x, y, d, l) {
-  px(c, x + 8, y + 14, 8, 10, '#5c3a21');
-  px(c, x + 10, y + 16, 4, 8, '#3f2715');
-  px(c, x + 1, y + 4, 22, 13, d);
-  px(c, x + 4, y, 16, 17, d);
-  px(c, x + 4, y + 2, 8, 6, l);
-  px(c, x + 13, y + 8, 6, 5, l);
+// ต้นไม้โบราณบิดเกลียวสีเขียว (วาดด้วย Canvas function tree(c, x, y, d, l))
+function tree(c, x, y, d, l) {
+  // Ground shadow
+  c.fillStyle = 'rgba(10, 26, 20, 0.34)';
+  c.fillRect(x + 1, y + 13, 14, 3);
+
+  // Gnarled spreading roots & twisted trunk (#5b3a1e / #8d5a2b / #b88456)
+  c.fillStyle = '#5b3a1e';
+  c.fillRect(x + 2, y + 13, 4, 2);   // left root
+  c.fillRect(x + 10, y + 13, 4, 2);  // right root
+  c.fillRect(x + 4, y + 11, 8, 4);   // wide base
+  c.fillRect(x + 5, y + 8, 6, 4);    // lower twisted trunk
+  c.fillRect(x + 7, y + 6, 5, 3);    // upper curve
+
+  c.fillStyle = '#8d5a2b';
+  c.fillRect(x + 5, y + 12, 6, 2);
+  c.fillRect(x + 6, y + 9, 4, 3);
+  c.fillRect(x + 8, y + 7, 3, 2);
+  c.fillRect(x + 3, y + 13, 2, 1);
+  c.fillRect(x + 11, y + 13, 2, 1);
+
+  c.fillStyle = '#b88456';
+  c.fillRect(x + 6, y + 10, 2, 2);
+  c.fillRect(x + 8, y + 7, 2, 1);
+  c.fillRect(x + 6, y + 13, 2, 1);
+
+  // Lush layered foliage canopy (#1e5e2c -> #2f7a32 -> #4caf50 -> #8be39a)
+  c.fillStyle = d || '#1e5e2c';
+  c.fillRect(x + 0, y + 3, 16, 6);
+  c.fillRect(x + 1, y + 1, 14, 9);
+  c.fillRect(x + 3, y + 0, 10, 10);
+
+  // Emerald mid-tone clusters (#2f7a32)
+  c.fillStyle = '#2f7a32';
+  c.fillRect(x + 1, y + 2, 6, 5);
+  c.fillRect(x + 9, y + 2, 6, 5);
+  c.fillRect(x + 4, y + 1, 8, 6);
+  c.fillRect(x + 2, y + 6, 4, 2);
+  c.fillRect(x + 10, y + 6, 4, 2);
+
+  // Bright green highlights (#4caf50)
+  c.fillStyle = l || '#4caf50';
+  c.fillRect(x + 2, y + 2, 4, 3);
+  c.fillRect(x + 6, y + 1, 4, 3);
+  c.fillRect(x + 10, y + 2, 4, 3);
+  c.fillRect(x + 4, y + 4, 3, 2);
+  c.fillRect(x + 9, y + 4, 3, 2);
+
+  // Mint pixel sparkle highlights (#8be39a)
+  c.fillStyle = '#8be39a';
+  c.fillRect(x + 3, y + 2, 2, 1);
+  c.fillRect(x + 7, y + 1, 2, 1);
+  c.fillRect(x + 11, y + 2, 1, 1);
+  c.fillRect(x + 5, y + 4, 1, 1);
+  c.fillRect(x + 10, y + 4, 1, 1);
 }
 
 const SC = {};
@@ -912,9 +886,9 @@ function sc(k, i) {
       const x0 = 3 + 7 * k;
       for (let y = 2; y < 7; y++) for (let x = x0; x < x0 + 5; x++) set(x, y, 4);
       for (let x = x0 - 1; x < x0 + 6; x++) set(x, 2, 0);
-      ents.push({ t: 'npc', i: k, x: (x0 + 2) * T + 12, y: 7 * T + 18 });
+      ents.push({ t: 'npc', i: k, x: (x0 + 2) * T + 8, y: 7 * T + 14 });
     }
-    start = [18 * T + 24, 23 * T];
+    start = [18 * T + 16, 24 * T];
   } else {
     for (let n = 0; n < 3; n++) {
       const bx = 3 + R() * 24 | 0, by = 3 + R() * 12 | 0;
@@ -925,8 +899,8 @@ function sc(k, i) {
       if (Math.hypot(x - 15, y - 8) < 4 || Math.hypot(x - 15, y - 19) < 3 || (y >= 8 && y <= 19 && Math.abs(x - px0) < 2))
         if (y > 1 && y < mh - 2 && x > 1 && x < mw - 2) g[y * mw + x] = 0;
     }
-    ents.push({ t: 'mon', i, x: 15 * T + 12, y: 8 * T + 18 });
-    start = [15 * T + 12, 19 * T + 12];
+    ents.push({ t: 'mon', i, x: 15 * T + 8, y: 8 * T + 14 });
+    start = [15 * T + 8, 19 * T + 8];
   }
 
   const bg = document.createElement('canvas');
@@ -939,19 +913,19 @@ function sc(k, i) {
       const a = g[y * mw + x], X = x * T, Y = y * T;
       c.fillStyle = a === 1 ? '#c9a66b' : a === 3 ? bm[4] : bm[0];
       c.fillRect(X, Y, T, T);
-      c.fillStyle = a === 1 ? '#b08d57' : a === 3 ? 'rgba(255,255,255,0.28)' : bm[1];
-      for (let n = 0; n < 5; n++) {
-        c.fillRect(X + (R2() * 20 | 0), Y + (R2() * 20 | 0), a === 3 ? 5 : 3, a === 3 ? 2 : 3);
-      }
-      if (a === 1) { // stone path detail
-        c.strokeStyle = 'rgba(90,65,30,0.28)';
-        c.strokeRect(X + 1, Y + 1, T - 2, T - 2);
-      }
-      if (a === 2) drawTree(c, X, Y, bm[2], bm[3]);
+      c.fillStyle = a === 1 ? '#b08d57' : a === 3 ? 'rgba(255,255,255,0.34)' : bm[1];
+      for (let n = 0; n < 4; n++) c.fillRect(X + (R2() * 14 | 0), Y + (R2() * 14 | 0), a === 3 ? 3 : 2, a === 3 ? 1 : 2);
+      if (a === 2) tree(c, X, Y, bm[2], bm[3]);
     }
   }
   if (v) {
-    for (let k = 0; k < 5; k++) drawHouse(c, (3 + 7 * k) * T, 3 * T, k);
+    for (let k = 0; k < 5; k++) house(c, (3 + 7 * k) * T, 3 * T, k);
+    for (let x = 4; x < mw - 3; x += 4) {
+      [10, 21].forEach(y => {
+        c.fillStyle = '#5b3a1e'; c.fillRect(x * T + 7, y * T + 2, 2, 10);
+        c.fillStyle = '#e53935'; c.fillRect(x * T + 5, y * T, 6, 5);
+      });
+    }
   }
   return SC[key] = { k, i, mw, mh, g, bg, ents, start };
 }
@@ -970,7 +944,7 @@ const loadS = () => { try { return JSON.parse(localStorage.getItem('tsk')); } ca
 function enter(k, i) {
   S = sc(k, i || 0);
   const e = [...S.ents];
-  if (k === 'v' && sv.c[4]) e.push({ t: 'mouse', x: 27 * T + 12, y: 15 * T + 18 });
+  if (k === 'v' && sv.c[4]) e.push({ t: 'mouse', x: 27 * T + 8, y: 15 * T + 14 });
   S.E = e;
   p.x = S.start[0]; p.y = S.start[1];
   $('#hm').style.display = k === 'z' ? '' : 'none';
@@ -981,7 +955,7 @@ function hud() {
 }
 
 const solid = (x, y) => { const tx = Math.floor(x / T), ty = Math.floor(y / T); return tx < 0 || ty < 0 || tx >= S.mw || ty >= S.mh || S.g[ty * S.mw + tx] > 1; };
-const blocked = (x, y) => solid(x - 6, y) || solid(x + 6, y) || solid(x - 6, y - 8) || solid(x + 6, y - 8) || S.E.some(e => Math.abs(x - e.x) < 16 && Math.abs(y - e.y) < 11);
+const blocked = (x, y) => solid(x - 4, y) || solid(x + 4, y) || solid(x - 4, y - 5) || solid(x + 4, y - 5) || S.E.some(e => Math.abs(x - e.x) < 10 && Math.abs(y - e.y) < 7);
 
 function move(dt) {
   let ix = (keys.d || keys.arrowright ? 1 : 0) - (keys.a || keys.arrowleft ? 1 : 0);
@@ -991,17 +965,17 @@ function move(dt) {
   p.mv = l > 0.05;
   if (!p.mv) return;
   if (l > 1) { ix /= l; iy /= l; }
-  const sp = 108 * dt;
+  const sp = 74 * dt;
   const nx = p.x + ix * sp, ny = p.y + iy * sp;
   if (!blocked(nx, p.y)) p.x = nx;
   if (!blocked(p.x, ny)) p.y = ny;
   p.d = Math.abs(iy) > Math.abs(ix) ? (iy < 0 ? 1 : 0) : 0;
   if (ix) p.fl = ix < 0;
-  p.ph += dt * 10;
+  p.ph += dt * 9;
 }
 
 const near = () => {
-  let b = null, bd = 44;
+  let b = null, bd = 28;
   S.E.forEach(e => { const d = Math.hypot(e.x - p.x, e.y - p.y); if (d < bd) { bd = d; b = e; } });
   return b;
 };
@@ -1009,22 +983,8 @@ const near = () => {
 function draw() {
   if (!S) return;
   cam.x = Math.max(0, Math.min(S.mw * T - W, Math.round(p.x - W / 2)));
-  cam.y = Math.max(0, Math.min(S.mh * T - H, Math.round(p.y - H / 2 - 10)));
+  cam.y = Math.max(0, Math.min(S.mh * T - H, Math.round(p.y - H / 2 - 8)));
   cx.drawImage(S.bg, -cam.x, -cam.y);
-
-  // Swaying red lanterns in village
-  if (S.k === 'v') {
-    for (let x = 4; x < S.mw - 3; x += 4) {
-      [10, 21].forEach(y => {
-        const lx = x * T + 12 - cam.x, ly = y * T + 2 - cam.y;
-        const sway = Math.sin(tm * 2.5 + x) * 2;
-        px(cx, lx - 1, ly, 2, 14, '#5c3a21');
-        px(cx, lx - 4 + sway, ly + 4, 8, 7, '#dc2626');
-        px(cx, lx - 2 + sway, ly + 5, 4, 5, '#fca5a5');
-        px(cx, lx - 2 + sway, ly + 11, 4, 2, '#facc15');
-      });
-    }
-  }
 
   const nr = st === 'play' ? near() : null;
   const L = S.E.map(e => ({ y: e.y, f: () => drawEnt(e, e === nr) }));
@@ -1033,69 +993,67 @@ function draw() {
     f: () => {
       const x = Math.round(p.x - cam.x), y = Math.round(p.y - cam.y);
       cx.fillStyle = 'rgba(0,0,0,0.32)';
-      cx.beginPath(); cx.ellipse(x, y - 1, 9, 4, 0, 0, Math.PI * 2); cx.fill();
+      cx.fillRect(x - 6, y - 2, 12, 3);
       const frame = p.mv ? (Math.floor(p.ph) % 2 ? 1 : 2) : 0;
       const spr = p.d === 1 ? SP.heroB[frame] : SP.heroF[frame];
       cx.save(); cx.translate(x, 0);
       if (p.fl) cx.scale(-1, 1);
-      cx.drawImage(spr, -12, y - 30);
+      cx.drawImage(spr, -8, y - 20, 16, 21);
       cx.restore();
     }
   });
   L.sort((a, b) => a.y - b.y).forEach(o => o.f());
 
-  // Soft Chinese clouds drifting slowly
-  cx.fillStyle = 'rgba(255,250,235,0.12)';
-  for (let i = 0; i < 3; i++) {
-    const clX = ((tm * 12 + i * 160) % (W + 100)) - 50;
-    const clY = 22 + i * 38;
-    cx.fillRect(clX, clY, 46, 10);
-    cx.fillRect(clX + 8, clY - 6, 30, 8);
+  // Fireflies & ambient light particles
+  cx.fillStyle = '#ffe14d';
+  for (let i = 0; i < 18; i++) {
+    const a = (Math.sin(tm * 0.8 + i * 7) + 1) / 2;
+    cx.globalAlpha = a * 0.8;
+    cx.fillRect(((i * 97 + Math.sin(tm + i) * 20) % W + W) % W | 0, ((i * 53 + Math.cos(tm * 0.7 + i) * 14) % H + H) % H | 0, 1, 1);
   }
-
-  // Golden fireflies / ambient particles
-  for (let i = 0; i < 20; i++) {
-    const a = (Math.sin(tm * 1.4 + i * 5) + 1) / 2;
-    cx.globalAlpha = a * 0.85;
-    cx.fillStyle = i % 3 === 0 ? '#fde047' : i % 3 === 1 ? '#86efac' : '#ff9e70';
-    cx.fillRect(((i * 97 + Math.sin(tm + i) * 24) % W + W) % W | 0, ((i * 53 + Math.cos(tm * 0.7 + i) * 16) % H + H) % H | 0, 2, 2);
+  if (S.k === 'v') {
+    for (let i = 0; i < 9; i++) {
+      const fx = (i * 61 + tm * (i % 2 ? 7 : -5)) % (S.mw * T);
+      const fy = 10 * T + Math.sin(tm * 1.8 + i) * 18 + i * 9;
+      cx.fillStyle = ['#ffe36b', '#ff9e70', '#9be7cf'][i % 3];
+      cx.globalAlpha = 0.55 + 0.4 * Math.sin(tm * 3 + i);
+      cx.fillRect(fx - cam.x, fy - cam.y, 2, 2);
+    }
   }
   cx.globalAlpha = 1;
 
-  // Vignette
-  const gr = cx.createRadialGradient(W / 2, H / 2, H * 0.48, W / 2, H / 2, H * 1.05);
+  const gr = cx.createRadialGradient(W / 2, H / 2, H * 0.45, W / 2, H / 2, H * 0.95);
   gr.addColorStop(0, 'rgba(0,0,0,0)');
-  gr.addColorStop(1, 'rgba(0,0,0,0.45)');
+  gr.addColorStop(1, 'rgba(0,0,0,0.48)');
   cx.fillStyle = gr; cx.fillRect(0, 0, W, H);
 }
 
 function drawEnt(e, hot) {
   const x = Math.round(e.x - cam.x), y = Math.round(e.y - cam.y);
-  cx.fillStyle = 'rgba(0,0,0,0.34)';
+  cx.fillStyle = 'rgba(0,0,0,0.32)';
   let top;
   if (e.t === 'npc') {
-    cx.beginPath(); cx.ellipse(x, y - 1, 9, 4, 0, 0, Math.PI * 2); cx.fill();
-    cx.drawImage(SP.npc[e.i], x - 12, y - 30);
-    top = y - 34;
+    cx.fillRect(x - 6, y - 2, 12, 3);
+    cx.drawImage(SP.npc[e.i], x - 8, y - 20, 16, 21);
+    top = y - 24;
   } else {
     const key = e.t === 'mouse' ? 'mouse' : M[e.i].sp;
     const s = SP[key];
-    const bob = Math.sin(tm * 3.2) * 3;
-    const w = s.width * 1.15, h = s.height * 1.15;
-    cx.beginPath(); cx.ellipse(x, y - 1, w / 2.6, 6, 0, 0, Math.PI * 2); cx.fill();
-    // Aura glow for bosses / beasts
+    const bob = Math.sin(tm * 3) * 2;
+    const w = s.width * 0.95, h = s.height * 0.95;
+    cx.fillRect(x - w / 3, y - 3, w * 2 / 3, 4);
     if (e.t === 'mouse' || e.i === 4) {
-      cx.fillStyle = `rgba(250, 204, 21, ${0.22 + 0.14 * Math.sin(tm * 4)})`;
-      cx.beginPath(); cx.arc(x, y - h / 2 + bob, w * 0.65, 0, Math.PI * 2); cx.fill();
+      cx.globalAlpha = 0.35 + 0.2 * Math.sin(tm * 4);
+      cx.fillStyle = '#ffe14d';
+      cx.fillRect(x - w / 2 - 3, y - h - 3 + bob, w + 6, h + 6);
+      cx.globalAlpha = 1;
     }
     cx.drawImage(s, x - w / 2, y - h + bob, w, h);
-    top = y - h - 4 + bob;
+    top = y - h - 6;
   }
   if (hot) {
-    px(cx, x - 7, top - 14, 14, 14, '#fef08a');
-    cx.strokeStyle = '#0f172a'; cx.lineWidth = 2; cx.strokeRect(x - 7, top - 14, 14, 14);
-    px(cx, x - 1, top - 11, 2, 5, '#dc2626');
-    px(cx, x - 1, top - 4, 2, 2, '#dc2626');
+    cx.fillStyle = '#fff'; cx.fillRect(x - 5, top - 9, 10, 10);
+    cx.fillStyle = '#b3261e'; cx.fillRect(x - 1, top - 7, 2, 4); cx.fillRect(x - 1, top - 2, 2, 2);
   }
 }
 
