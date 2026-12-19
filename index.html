@@ -183,6 +183,12 @@ h1 { margin: 4px 0 8px; color: #ffe18a; text-shadow: 2px 3px #6b3118; font-size:
 #book .var-box ul { margin: 2px 0; padding-left: 18px; }
 #book .var-box li { margin: 3px 0; font-size: 12.5px; }
 #book .var-tag { display: inline-block; background: #23563c; color: #fff6d6; border-radius: 4px; padding: 0 5px; font-weight: 800; font-family: monospace; margin-right: 3px; }
+#book .sub-head { font-weight: 800; color: #7c3823; font-size: 13px; margin: 7px 0 3px; border-bottom: 1px solid #d4a66a; padding-bottom: 2px; }
+#book .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; font-size: 12px; line-height: 1.15; }
+#book .frac > span:first-child { border-bottom: 1.5px solid #49321d; padding: 0 3px 1px; }
+#book .frac > span:last-child { padding: 1px 3px 0; }
+#book .sqrt { display: inline-flex; align-items: center; vertical-align: middle; }
+#book .sqrt-body { border-top: 1.5px solid #49321d; padding: 2px 3px 0; margin-left: 1px; }
 #bookclose {
   float: right;
   background: #2e6847;
@@ -309,53 +315,146 @@ body.ui #joy, body.ui #ba { display: none; }
   <aside id="book">
     <button id="bookclose" title="ปิดคัมภีร์">✕</button>
     <h2>📜 คัมภีร์ผู้พิชิตสถิติ</h2>
-    <div class="seal">เปิดอ่านทบทวนสูตรและความหมายตัวแปรได้ตลอดเวลา</div>
+    <div class="seal">สรุปสูตรและความหมายตัวแปรตามตำราเรียน</div>
 
     <h3>📖 ความหมายของตัวแปรและสัญลักษณ์</h3>
     <div class="var-box">
       <ul>
-        <li><span class="var-tag">x / xᵢ</span> ค่าของข้อมูลแต่ละตัว (หรือจุดกึ่งกลางชั้น)</li>
-        <li><span class="var-tag">f / fᵢ</span> ความถี่ (จำนวนข้อมูลในค่าหรือชั้นนั้น)</li>
-        <li><span class="var-tag">F</span> ความถี่สะสม (ผลรวมความถี่ตั้งแต่ชั้นแรกถึงชั้นนั้น)</li>
+        <li><span class="var-tag">x, xᵢ</span> ค่าของข้อมูลแต่ละตัว (หรือจุดกึ่งกลางชั้น)</li>
+        <li><span class="var-tag">f, F</span> ความถี่ของชั้น และความถี่สะสมตั้งแต่ชั้นแรกถึงชั้นนั้น</li>
+        <li><span class="var-tag">wᵢ</span> น้ำหนักของข้อมูลแต่ละรายการ (เช่น หน่วยกิต)</li>
+        <li><span class="var-tag">x<sub>max</sub>, x<sub>min</sub></span> ค่าสูงสุด และค่าต่ำสุดของข้อมูล</li>
+        <li><span class="var-tag">N, n</span> จำนวนข้อมูลทั้งหมด (ประชากร / กลุ่มตัวอย่าง)</li>
+        <li><span class="var-tag">x̄, X̄, μ</span> ค่าเฉลี่ยเลขคณิต (กลุ่มตัวอย่าง / ประชากร)</li>
+        <li><span class="var-tag">Med, Mode</span> มัธยฐาน (ค่ากลางเมื่อเรียงข้อมูล) และฐานนิยม (ค่าที่ซ้ำมากที่สุด)</li>
+        <li><span class="var-tag">r</span> ลำดับที่ของตำแหน่งที่ต้องการหา (เช่น Q<sub>3</sub> ใช้ r = 3)</li>
+        <li><span class="var-tag">L</span> ขอบล่างของชั้นที่มีตำแหน่ง Q<sub>r</sub>, D<sub>r</sub> หรือ P<sub>r</sub> ตกอยู่</li>
         <li><span class="var-tag">I</span> ความกว้างของอันตรภาคชั้น (ขอบบน − ขอบล่าง)</li>
-        <li><span class="var-tag">N</span> จำนวนข้อมูลทั้งหมดของ <strong>ประชากร</strong> (หรือผลรวมความถี่)</li>
-        <li><span class="var-tag">n</span> จำนวนข้อมูลทั้งหมดของ <strong>กลุ่มตัวอย่าง</strong></li>
-        <li><span class="var-tag">μ</span> (มิว) ค่าเฉลี่ยเลขคณิตของ <strong>ประชากร</strong></li>
-        <li><span class="var-tag">x̄</span> (เอกซ์บาร์) ค่าเฉลี่ยเลขคณิตของ <strong>กลุ่มตัวอย่าง</strong></li>
-        <li><span class="var-tag">w / wᵢ</span> น้ำหนักของข้อมูลแต่ละตัว (เช่น หน่วยกิตวิชา)</li>
-        <li><span class="var-tag">Med</span> มัธยฐาน (ค่ากลางเมื่อเรียงข้อมูลน้อยไปมาก)</li>
-        <li><span class="var-tag">Mode</span> ฐานนิยม (ค่าข้อมูลที่ซ้ำมากที่สุด)</li>
-        <li><span class="var-tag">Q₁, Q₂, Q₃</span> ควอร์ไทล์ที่ 1, 2 (เท่ากับ Med) และ 3</li>
-        <li><span class="var-tag">IQR</span> พิสัยระหว่างควอร์ไทล์ (Q₃ − Q₁)</li>
-        <li><span class="var-tag">σ²</span> (ซิกมากำลังสอง) ความแปรปรวนของ <strong>ประชากร</strong></li>
-        <li><span class="var-tag">s²</span> ความแปรปรวนของ <strong>กลุ่มตัวอย่าง</strong></li>
-        <li><span class="var-tag">σ, s</span> ส่วนเบี่ยงเบนมาตรฐาน (S.D.) ของประชากร และกลุ่มตัวอย่าง</li>
-        <li><span class="var-tag">C.V.</span> สัมประสิทธิ์การแปรผัน (ใช้วัดการกระจายสัมพัทธ์)</li>
+        <li><span class="var-tag">Σf<sub>L</sub></span> ความถี่สะสมของทุกชั้นที่อยู่ก่อนหน้าชั้นนั้น</li>
+        <li><span class="var-tag">f<sub>Qᵣ</sub>, f<sub>Dᵣ</sub>, f<sub>Pᵣ</sub></span> ความถี่ของชั้นที่มีตำแหน่ง Q<sub>r</sub>, D<sub>r</sub>, P<sub>r</sub> ตกอยู่</li>
+        <li><span class="var-tag">Q<sub>r</sub>, D<sub>r</sub>, P<sub>r</sub></span> ควอร์ไทล์ (4 ส่วน), เดไซล์ (10 ส่วน), เปอร์เซ็นไทล์ (100 ส่วน)</li>
+        <li><span class="var-tag">IQR</span> พิสัยระหว่างควอร์ไทล์ (Q<sub>3</sub> − Q<sub>1</sub>)</li>
+        <li><span class="var-tag">Q.D.</span> ส่วนเบี่ยงเบนควอร์ไทล์ (Quartile Deviation)</li>
+        <li><span class="var-tag">M.D.</span> ส่วนเบี่ยงเบนเฉลี่ย (Mean Deviation)</li>
+        <li><span class="var-tag">S.D., σ, s</span> ส่วนเบี่ยงเบนมาตรฐาน (Standard Deviation)</li>
+        <li><span class="var-tag">S.D.², σ², s²</span> ความแปรปรวน (Variance)</li>
+        <li><span class="var-tag">C.V.</span> สัมประสิทธิ์ของความแปรผัน (Coefficient of Variation)</li>
       </ul>
     </div>
 
     <h3>🏮 1. ตารางแจกแจงความถี่</h3>
-    <p>ใช้จัดข้อมูลเป็นชั้น ๆ เพื่อให้เห็นจำนวนข้อมูลในแต่ละช่วง</p>
-    <div class="formula">ความถี่สัมพัทธ์ = f ÷ N<br>ร้อยละ = (f ÷ N) × 100</div>
-    <p>ความถี่สะสม (F) คือผลรวมความถี่ตั้งแต่ชั้นแรกจนถึงชั้นนั้น</p>
-    <div class="formula">จุดกึ่งกลางชั้น (xᵢ) = (ค่าสูงสุด + ค่าต่ำสุด) ÷ 2<br>ความกว้างชั้น (I) = ขอบบน − ขอบล่าง</div>
-    <h3>🔥 2. แผนภาพและการเบ้</h3>
-    <p>แผนภูมิวงกลมแสดงสัดส่วนของข้อมูลแต่ละกลุ่ม</p>
-    <div class="formula">มุม = (f ÷ N) × 360°</div>
+    <p>ใช้จัดข้อมูลเป็นชั้น ๆ เพื่อให้เห็นจำนวนข้อมูลในแต่ละช่วง โดย <span class="var-tag">F</span> คือผลรวมความถี่ตั้งแต่ชั้นแรกจนถึงชั้นนั้น</p>
+    <div class="formula">
+      ความถี่สัมพัทธ์ = <span class="frac"><span>f</span><span>N</span></span> &nbsp;|&nbsp; ร้อยละ = ความถี่สัมพัทธ์ × 100<br>
+      ขอบล่าง = <span class="frac"><span>ค่าต่ำสุดของชั้น + ค่าสูงสุดของชั้นก่อนหน้า</span><span>2</span></span><br>
+      ขอบบน = <span class="frac"><span>ค่าสูงสุดของชั้น + ค่าต่ำสุดของชั้นถัดไป</span><span>2</span></span><br>
+      จุดกึ่งกลางชั้น (xᵢ) = <span class="frac"><span>ค่าสูงสุด + ค่าต่ำสุด</span><span>2</span></span><br>
+      ความกว้างชั้น (I) = ขอบบน − ขอบล่าง
+    </div>
+
+    <h3>🔥 2. แผนภาพและลักษณะการเบ้</h3>
+    <p>แผนภูมิวงกลมแสดงสัดส่วนของข้อมูลแต่ละกลุ่มเทียบกับมุมรอบจุดศูนย์กลาง 360°</p>
+    <div class="formula">
+      มุมแผนภูมิวงกลม = <span class="frac"><span>f</span><span>N</span></span> × 360°
+    </div>
     <ul>
-      <li>เบ้ซ้าย: x̄ &lt; Med &lt; Mode</li>
-      <li>สมมาตร: x̄ = Med = Mode</li>
-      <li>เบ้ขวา: Mode &lt; Med &lt; x̄</li>
+      <li><strong>เบ้ซ้าย (หางยาวซ้าย):</strong> x̄ &lt; Med &lt; Mode</li>
+      <li><strong>สมมาตร (โค้งปกติ):</strong> x̄ = Med = Mode</li>
+      <li><strong>เบ้ขวา (หางยาวขวา):</strong> Mode &lt; Med &lt; x̄</li>
     </ul>
-    <h3>🐯 3. ตำแหน่งข้อมูลและแผนภาพกล่อง</h3>
-    <p>เรียงข้อมูลจากน้อยไปมากก่อน แล้วจึงหาตำแหน่งควอร์ไทล์</p>
-    <div class="formula">Med = (n+1)/2<br>Q₁ = (n+1)/4<br>Q₃ = 3(n+1)/4<br>IQR = Q₃ − Q₁</div>
-    <p>ค่านอกเกณฑ์: ต่ำกว่า Q₁ − 1.5IQR หรือสูงกว่า Q₃ + 1.5IQR</p>
-    <h3>🐉 4. ค่ากลางของข้อมูล</h3>
-    <div class="formula">ค่าเฉลี่ย x̄ = Σxᵢ ÷ n<br>ค่าเฉลี่ยถ่วงน้ำหนัก = Σwᵢxᵢ ÷ Σwᵢ</div>
-    <p>มัธยฐาน (Med) คือค่ากลางเมื่อเรียงข้อมูล ส่วนฐานนิยม (Mode) คือค่าที่พบมากที่สุด</p>
-    <h3>🦄 5. ค่าวัดการกระจาย</h3>
-    <div class="formula">พิสัย = มากสุด − น้อยสุด<br>ประชากร: σ² = Σ(xᵢ−μ)² ÷ N , σ = √σ²<br>ตัวอย่าง: s² = Σ(xᵢ−x̄)² ÷ (n−1) , s = √s²<br>C.V. = σ ÷ |μ| (หรือ s ÷ |x̄|)</div>
+
+    <h3>🐉 3. ค่ากลางของข้อมูล</h3>
+    <div class="formula">
+      ค่าเฉลี่ยเลขคณิต x̄ = <span class="frac"><span>Σx</span><span>n</span></span> &nbsp;(ผลรวม Σx = n·x̄)<br>
+      ค่าเฉลี่ยถ่วงน้ำหนัก = <span class="frac"><span>Σwᵢxᵢ</span><span>Σwᵢ</span></span>
+    </div>
+    <ul>
+      <li><strong>มัธยฐาน (Med):</strong> เรียงข้อมูลจากน้อยไปมาก อยู่ตำแหน่ง <span class="frac"><span>n + 1</span><span>2</span></span> (ทนต่อค่าผิดปกติ)</li>
+      <li><strong>ฐานนิยม (Mode):</strong> ค่าข้อมูลที่ซ้ำกันมากที่สุด (อาจมีหลายค่าหรือไม่มีเลย)</li>
+    </ul>
+
+    <h3>🐯 4. การวัดตำแหน่งที่ของข้อมูลและค่านอกเกณฑ์</h3>
+    <p>เรียงข้อมูลจากน้อยไปมาก แบ่งเป็น 4, 10 และ 100 ส่วนเท่า ๆ กัน</p>
+    <table class="ftbl">
+      <tr>
+        <th>ตำแหน่ง</th>
+        <th>ไม่แจกแจงความถี่</th>
+        <th>แจกแจงความถี่</th>
+      </tr>
+      <tr>
+        <td>ควอร์ไทล์<br>(Q<sub>r</sub>)</td>
+        <td>ตำแหน่ง <span class="frac"><span>r</span><span>4</span></span>(N + 1)</td>
+        <td>ตำแหน่ง <span class="frac"><span>rN</span><span>4</span></span><br>Q<sub>r</sub> = L + I<span class="frac"><span><span class="frac"><span>rN</span><span>4</span></span> − Σf<sub>L</sub></span><span>f<sub>Qᵣ</sub></span></span></td>
+      </tr>
+      <tr>
+        <td>เดไซล์<br>(D<sub>r</sub>)</td>
+        <td>ตำแหน่ง <span class="frac"><span>r</span><span>10</span></span>(N + 1)</td>
+        <td>ตำแหน่ง <span class="frac"><span>rN</span><span>10</span></span><br>D<sub>r</sub> = L + I<span class="frac"><span><span class="frac"><span>rN</span><span>10</span></span> − Σf<sub>L</sub></span><span>f<sub>Dᵣ</sub></span></span></td>
+      </tr>
+      <tr>
+        <td>เปอร์เซ็นไทล์<br>(P<sub>r</sub>)</td>
+        <td>ตำแหน่ง <span class="frac"><span>r</span><span>100</span></span>(N + 1)</td>
+        <td>ตำแหน่ง <span class="frac"><span>rN</span><span>100</span></span><br>P<sub>r</sub> = L + I<span class="frac"><span><span class="frac"><span>rN</span><span>100</span></span> − Σf<sub>L</sub></span><span>f<sub>Pᵣ</sub></span></span></td>
+      </tr>
+    </table>
+    <div class="formula">
+      พิสัยระหว่างควอร์ไทล์: IQR = Q₃ − Q₁<br>
+      ค่านอกเกณฑ์: ต่ำกว่า Q₁ − 1.5(IQR) หรือสูงกว่า Q₃ + 1.5(IQR)
+    </div>
+
+    <h3>🦁 5. การวัดการกระจายสัมบูรณ์</h3>
+    <table class="ftbl">
+      <tr>
+        <th>ค่าวัด</th>
+        <th>สูตรคำนวณ</th>
+      </tr>
+      <tr>
+        <td>พิสัย</td>
+        <td>x<sub>max</sub> − x<sub>min</sub></td>
+      </tr>
+      <tr>
+        <td>ส่วนเบี่ยงเบน<br>ควอร์ไทล์</td>
+        <td>Q.D. = <span class="frac"><span>Q₃ − Q₁</span><span>2</span></span></td>
+      </tr>
+      <tr>
+        <td>ส่วนเบี่ยงเบน<br>เฉลี่ย</td>
+        <td>M.D. = <span class="frac"><span>Σ|x − X̄|</span><span>N</span></span></td>
+      </tr>
+      <tr>
+        <td>ส่วนเบี่ยงเบน<br>มาตรฐาน</td>
+        <td>S.D. = <span class="sqrt"><span class="sqrt-rad">√</span><span class="sqrt-body"><span class="frac"><span>Σ(x − X̄)²</span><span>N</span></span></span></span> = <span class="sqrt"><span class="sqrt-rad">√</span><span class="sqrt-body"><span class="frac"><span>Σx²</span><span>N</span></span> − (X̄)²</span></span><br><small>(กลุ่มตัวอย่างหารด้วย N − 1 หรือ n − 1)</small></td>
+      </tr>
+      <tr>
+        <td>ความแปรปรวน</td>
+        <td>S.D.² = <span class="frac"><span>Σ(x − X̄)²</span><span>N</span></span> = <span class="frac"><span>Σx²</span><span>N</span></span> − (X̄)²</td>
+      </tr>
+    </table>
+
+    <h3>🦄 6. การวัดการกระจายสัมพัทธ์</h3>
+    <p>ใช้อัตราส่วนเปรียบเทียบการกระจายของข้อมูลตั้งแต่ 2 ชุดขึ้นไป</p>
+    <table class="ftbl">
+      <tr>
+        <th>สัมประสิทธิ์</th>
+        <th>สูตรคำนวณ</th>
+      </tr>
+      <tr>
+        <td>สัมประสิทธิ์<br>ของพิสัย</td>
+        <td><span class="frac"><span>x<sub>max</sub> − x<sub>min</sub></span><span>x<sub>max</sub> + x<sub>min</sub></span></span></td>
+      </tr>
+      <tr>
+        <td>สัมประสิทธิ์ของ<br>ส่วนเบี่ยงเบนควอร์ไทล์</td>
+        <td><span class="frac"><span>Q₃ − Q₁</span><span>Q₃ + Q₁</span></span></td>
+      </tr>
+      <tr>
+        <td>สัมประสิทธิ์ของ<br>ส่วนเบี่ยงเบนเฉลี่ย</td>
+        <td><span class="frac"><span>M.D.</span><span>X̄</span></span> (กลุ่มตัวอย่าง) &nbsp;|&nbsp; <span class="frac"><span>M.D.</span><span>μ</span></span> (ประชากร)</td>
+      </tr>
+      <tr>
+        <td>สัมประสิทธิ์ของ<br>ความแปรผัน (C.V.)</td>
+        <td><span class="frac"><span>S.D.</span><span>X̄</span></span> (กลุ่มตัวอย่าง) &nbsp;|&nbsp; <span class="frac"><span>σ</span><span>μ</span></span> (ประชากร)</td>
+      </tr>
+    </table>
+
     <h3>🌿 เคล็ดลับนักผจญภัย</h3>
     <p>คุยกับผู้รู้หน้าบ้านเพื่อฟังสรุปก่อนออกเดินทาง และตอบคำถามให้ถูกอย่างน้อย 3 ใน 5 ข้อเพื่อจับสัตว์เทพ!</p>
   </aside>
@@ -645,6 +744,20 @@ const Q = [
   [["ข้อมูล n = 9 (เรียงแล้ว) มัธยฐานอยู่ตำแหน่งที่?", "5", "4.5", "4", "9"], ["n = 11 Q1 อยู่ตำแหน่งที่?", "3", "2.75", "2", "4"], ["n = 7 Q3 อยู่ตำแหน่งที่?", "6", "5.25", "5", "7"], ["Q1 = 20, Q3 = 40 ขอบเขตบนของค่านอกเกณฑ์คือ?", "70", "60", "50", "80"], ["Q1 = 20, Q3 = 40 ขอบเขตล่างของค่านอกเกณฑ์คือ?", "−10", "0", "10", "−30"]],
   [["2, 4, 6, 8, 10 ค่าเฉลี่ยเลขคณิตคือ?", "6", "5", "7", "30"], ["3, 5, 5, 7, 9, 5 ฐานนิยมคือ?", "5", "3", "7", "9"], ["1, 3, 7, 9, 20 มัธยฐานคือ?", "7", "8", "9", "20"], ["วิชา A ได้ 80 (3 หน่วยกิต) วิชา B ได้ 60 (1 หน่วยกิต) เกรดถ่วงน้ำหนักคือ?", "75", "70", "72", "68"], ["n = 5 ค่าเฉลี่ย 12 ผลรวมข้อมูลคือ?", "60", "17", "12", "2.4"]],
   [["ข้อมูล 4, 9, 15, 20 พิสัยคือ?", "16", "11", "20", "5"], ["Q3 = 50, Q1 = 32 IQR คือ?", "18", "82", "41", "16"], ["S.D. ของประชากร = 4 ความแปรปรวนประชากรคือ?", "16", "2", "8", "4"], ["σ = 5, μ = 20 ค่า C.V. คือ?", "0.25", "4", "0.5", "100"], ["ความแปรปรวนของกลุ่มตัวอย่างหารด้วยอะไร?", "n − 1", "n", "n + 1", "N"]]
+];
+
+// คลังข้อสอบชุดใหม่เฉพาะสำหรับบอสหนูแว่น (ไม่ซ้ำกับสัตว์เทพทั้ง 5 และยกระดับความยากขึ้น)
+const MOUSE_Q = [
+  ["ข้อมูล 11, 16, 9, 15, 20 ส่วนเบี่ยงเบนควอร์ไทล์ (Q.D.) มีค่าเท่าใด?", "4", "8", "5.5", "11"],
+  ["ข้อมูล 12, 18, 10, 24, 20, 15, 30, 28, 35 เดไซล์ที่ 6 (D₆) มีค่าเท่าใด?", "24", "20", "28", "22"],
+  ["ข้อมูลแจกแจงความถี่ N = 40 ต้องการหา P₇₅ ตกในชั้นที่มี L = 30.5, I = 10, ΣfL = 24, fPr = 12 ค่า P₇₅ คือ?", "35.5", "34.5", "36.0", "38.5"],
+  ["ข้อมูล 2, 4, 6, 8, 10 ส่วนเบี่ยงเบนเฉลี่ย (M.D.) มีค่าเท่าใด?", "2.4", "3.0", "2.0", "8.0"],
+  ["ข้อมูล 5 จำนวนมี Σx² = 545 และค่าเฉลี่ย X̄ = 10 ความแปรปรวน (S.D.²) มีค่าเท่าใด?", "9", "3", "45", "19"],
+  ["ข้อมูลชุดหนึ่งมีค่าต่ำสุด 10 และค่าสูงสุด 30 สัมประสิทธิ์ของพิสัยมีค่าเท่าใด?", "0.5", "2.0", "0.33", "20"],
+  ["ถ้า Q₁ = 15 และ Q₃ = 45 สัมประสิทธิ์ของส่วนเบี่ยงเบนควอร์ไทล์มีค่าเท่าใด?", "0.5", "15", "30", "0.75"],
+  ["ชุด A มี M.D. = 4, X̄ = 20 และชุด B มี M.D. = 6, μ = 40 ชุดใดกระจายสัมพัทธ์มากกว่าและมีสัมประสิทธิ์เท่าใด?", "ชุด A (0.20)", "ชุด B (0.15)", "ชุด B (6.00)", "เท่ากัน (0.20)"],
+  ["คะแนน 10 คนมีค่าเฉลี่ย 15 ต่อมาพบว่าอ่านผิดจาก 12 เป็น 22 ค่าเฉลี่ยที่ถูกต้องคือเท่าใด?", "14", "16", "14.5", "13"],
+  ["ข้อมูลชุดหนึ่งมี Q.D. = 6 และ Q₁ = 18 ขอบเขตบนสำหรับตรวจสอบค่านอกเกณฑ์คือเท่าใด?", "48", "30", "36", "54"]
 ];
 
 /* =========================================================
@@ -1135,11 +1248,11 @@ function fight(i) {
   );
 }
 function mouse() {
-  const qs = shuf(Q.flatMap(a => shuf(a).slice(0, 2))); music('q');
-  say('หนูแว่น 🐭', ['ฮึ่ม... เจ้ามาถึงที่นี่ได้ ข้ามีคำถามรวมทุกเรื่อง 10 ข้อ ต้องถูก 7 ข้อขึ้นไป!'], () =>
+  const qs = shuf(MOUSE_Q); music('q');
+  say('หนูแว่น 🐭', ['ฮึ่ม... เจ้ามาถึงที่นี่ได้ ข้าเตรียมโจทย์ประยุกต์ชุดใหม่ 10 ข้อไว้ท้าทายเจ้า ต้องถูก 7 ข้อขึ้นไป!'], () =>
     quiz(qs, 7, 'หนูแว่น (บอสลับ)', (ps) => {
       if (ps) { sv.m = 1; save(); hud(); music('v'); $('#en').style.display = 'flex'; }
-      else say('หนูแว่น 🐭', ['ยังไม่แน่นพอ! ไปทบทวนกับ NPC แล้วกลับมา'], () => music('v'));
+      else say('หนูแว่น 🐭', ['ยังไม่แน่นพอ! ลองเปิดคัมภีร์ทบทวนสูตรวัดตำแหน่งและการกระจายแล้วกลับมาสู้ใหม่'], () => music('v'));
     })
   );
 }
