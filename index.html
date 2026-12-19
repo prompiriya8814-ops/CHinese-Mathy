@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<title>ตำนานสัตว์เทพ: ผจญภัยพิชิตสถิติ</title>
+<title>ตำนานสัตว์เทพ: ผจญภัยพิชิตสถิติ (Enhanced Visual Edition)</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -83,7 +83,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   z-index: 4;
 }
 #hud > * { pointer-events: auto; }
-.hb { padding: 6px 12px; font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; max-width: 66vw; }
+.hb { padding: 6px 12px; font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
 /* Dialogue */
 #dlg {
@@ -179,6 +179,10 @@ h1 { margin: 4px 0 8px; color: #ffe18a; text-shadow: 2px 3px #6b3118; font-size:
 #book p, #book li { font-size: 13px; line-height: 1.55; margin: 4px 0; }
 #book .seal { background: #7c3823; color: #fff2c8; border-radius: 8px; padding: 7px; font-weight: 700; text-align: center; font-size: 13px; }
 #book .formula { background: #fff8de; border: 1px dashed #a66b37; border-radius: 8px; padding: 8px; font-weight: 700; font-size: 13px; margin: 5px 0; }
+#book .var-box { background: #fffdf5; border: 1.5px solid #c58a4b; border-radius: 8px; padding: 8px 10px; margin: 6px 0; }
+#book .var-box ul { margin: 2px 0; padding-left: 18px; }
+#book .var-box li { margin: 3px 0; font-size: 12.5px; }
+#book .var-tag { display: inline-block; background: #23563c; color: #fff6d6; border-radius: 4px; padding: 0 5px; font-weight: 800; font-family: monospace; margin-right: 3px; }
 #bookclose {
   float: right;
   background: #2e6847;
@@ -253,7 +257,7 @@ body.ui #joy, body.ui #ba { display: none; }
   <!-- HUD -->
   <div id="hud">
     <div class="box hb" id="hq"></div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+    <div style="display:flex;gap:6px;">
       <button class="bt" id="hm" style="display:none">🏠 กลับหมู่บ้าน</button>
       <button class="bt" id="booktoggle" title="เปิด/ปิดคัมภีร์สูตร">📜 คัมภีร์</button>
       <button class="bt" id="mt" title="เปิด/ปิดเสียง">🔊</button>
@@ -262,7 +266,7 @@ body.ui #joy, body.ui #ba { display: none; }
 
   <!-- Mobile Controls -->
   <div id="joy"><div id="kn"></div></div>
-  <button id="ba" aria-label="คุยหรือโต้ตอบ">A</button>
+  <button id="ba">A</button>
 
   <!-- Dialogue Box -->
   <div id="dlg" class="box">
@@ -288,7 +292,7 @@ body.ui #joy, body.ui #ba { display: none; }
   <div id="ti" style="display:flex">
     <div class="pn box">
       <h1>ตำนานสัตว์เทพ</h1>
-      <p style="margin:0;color:#d6f5e3;font-weight:700;">ผจญภัยพิชิตสถิติ · จับสัตว์เทพด้วยความรู้</p>
+      <p style="margin:0;color:#d6f5e3;font-weight:700;">ผจญภัยพิชิตสถิติ · Enhanced Visual Edition</p>
       <div class="title-beasts" id="title-preview"></div>
       <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
         <button class="bt" id="sb">▶ เริ่มผจญภัย</button>
@@ -305,15 +309,39 @@ body.ui #joy, body.ui #ba { display: none; }
   <aside id="book">
     <button id="bookclose" title="ปิดคัมภีร์">✕</button>
     <h2>📜 คัมภีร์ผู้พิชิตสถิติ</h2>
-    <div class="seal">เปิดอ่านทบทวนความรู้ได้ตลอดการผจญภัย</div>
+    <div class="seal">เปิดอ่านทบทวนสูตรและความหมายตัวแปรได้ตลอดเวลา</div>
+
+    <h3>📖 ความหมายของตัวแปรและสัญลักษณ์</h3>
+    <div class="var-box">
+      <ul>
+        <li><span class="var-tag">x / xᵢ</span> ค่าของข้อมูลแต่ละตัว (หรือจุดกึ่งกลางชั้น)</li>
+        <li><span class="var-tag">f / fᵢ</span> ความถี่ (จำนวนข้อมูลในค่าหรือชั้นนั้น)</li>
+        <li><span class="var-tag">F</span> ความถี่สะสม (ผลรวมความถี่ตั้งแต่ชั้นแรกถึงชั้นนั้น)</li>
+        <li><span class="var-tag">I</span> ความกว้างของอันตรภาคชั้น (ขอบบน − ขอบล่าง)</li>
+        <li><span class="var-tag">N</span> จำนวนข้อมูลทั้งหมดของ <strong>ประชากร</strong> (หรือผลรวมความถี่)</li>
+        <li><span class="var-tag">n</span> จำนวนข้อมูลทั้งหมดของ <strong>กลุ่มตัวอย่าง</strong></li>
+        <li><span class="var-tag">μ</span> (มิว) ค่าเฉลี่ยเลขคณิตของ <strong>ประชากร</strong></li>
+        <li><span class="var-tag">x̄</span> (เอกซ์บาร์) ค่าเฉลี่ยเลขคณิตของ <strong>กลุ่มตัวอย่าง</strong></li>
+        <li><span class="var-tag">w / wᵢ</span> น้ำหนักของข้อมูลแต่ละตัว (เช่น หน่วยกิตวิชา)</li>
+        <li><span class="var-tag">Med</span> มัธยฐาน (ค่ากลางเมื่อเรียงข้อมูลน้อยไปมาก)</li>
+        <li><span class="var-tag">Mode</span> ฐานนิยม (ค่าข้อมูลที่ซ้ำมากที่สุด)</li>
+        <li><span class="var-tag">Q₁, Q₂, Q₃</span> ควอร์ไทล์ที่ 1, 2 (เท่ากับ Med) และ 3</li>
+        <li><span class="var-tag">IQR</span> พิสัยระหว่างควอร์ไทล์ (Q₃ − Q₁)</li>
+        <li><span class="var-tag">σ²</span> (ซิกมากำลังสอง) ความแปรปรวนของ <strong>ประชากร</strong></li>
+        <li><span class="var-tag">s²</span> ความแปรปรวนของ <strong>กลุ่มตัวอย่าง</strong></li>
+        <li><span class="var-tag">σ, s</span> ส่วนเบี่ยงเบนมาตรฐาน (S.D.) ของประชากร และกลุ่มตัวอย่าง</li>
+        <li><span class="var-tag">C.V.</span> สัมประสิทธิ์การแปรผัน (ใช้วัดการกระจายสัมพัทธ์)</li>
+      </ul>
+    </div>
+
     <h3>🏮 1. ตารางแจกแจงความถี่</h3>
     <p>ใช้จัดข้อมูลเป็นชั้น ๆ เพื่อให้เห็นจำนวนข้อมูลในแต่ละช่วง</p>
-    <div class="formula">ความถี่สัมพัทธ์ = ความถี่ ÷ N<br>ร้อยละ = ความถี่สัมพัทธ์ × 100</div>
+    <div class="formula">ความถี่สัมพัทธ์ = f ÷ N<br>ร้อยละ = (f ÷ N) × 100</div>
     <p>ความถี่สะสม (F) คือผลรวมความถี่ตั้งแต่ชั้นแรกจนถึงชั้นนั้น</p>
-    <div class="formula">จุดกึ่งกลางชั้น = (ค่าสูงสุด + ค่าต่ำสุด) ÷ 2<br>ความกว้างชั้น = ขอบบน − ขอบล่าง</div>
+    <div class="formula">จุดกึ่งกลางชั้น (xᵢ) = (ค่าสูงสุด + ค่าต่ำสุด) ÷ 2<br>ความกว้างชั้น (I) = ขอบบน − ขอบล่าง</div>
     <h3>🔥 2. แผนภาพและการเบ้</h3>
     <p>แผนภูมิวงกลมแสดงสัดส่วนของข้อมูลแต่ละกลุ่ม</p>
-    <div class="formula">มุม = (ความถี่ ÷ จำนวนข้อมูล) × 360°</div>
+    <div class="formula">มุม = (f ÷ N) × 360°</div>
     <ul>
       <li>เบ้ซ้าย: x̄ &lt; Med &lt; Mode</li>
       <li>สมมาตร: x̄ = Med = Mode</li>
@@ -324,11 +352,10 @@ body.ui #joy, body.ui #ba { display: none; }
     <div class="formula">Med = (n+1)/2<br>Q₁ = (n+1)/4<br>Q₃ = 3(n+1)/4<br>IQR = Q₃ − Q₁</div>
     <p>ค่านอกเกณฑ์: ต่ำกว่า Q₁ − 1.5IQR หรือสูงกว่า Q₃ + 1.5IQR</p>
     <h3>🐉 4. ค่ากลางของข้อมูล</h3>
-    <div class="formula">ค่าเฉลี่ย x̄ = Σx ÷ n<br>ค่าเฉลี่ยถ่วงน้ำหนัก = Σwx ÷ Σw</div>
-    <p>มัธยฐานคือค่ากลางเมื่อเรียงข้อมูล ส่วนฐานนิยมคือค่าที่พบมากที่สุด</p>
+    <div class="formula">ค่าเฉลี่ย x̄ = Σxᵢ ÷ n<br>ค่าเฉลี่ยถ่วงน้ำหนัก = Σwᵢxᵢ ÷ Σwᵢ</div>
+    <p>มัธยฐาน (Med) คือค่ากลางเมื่อเรียงข้อมูล ส่วนฐานนิยม (Mode) คือค่าที่พบมากที่สุด</p>
     <h3>🦄 5. ค่าวัดการกระจาย</h3>
-    <div class="formula">พิสัย = มากสุด − น้อยสุด<br>ความแปรปรวน = Σ(x−μ)² ÷ N<br>S.D. = √ความแปรปรวน<br>C.V. = σ ÷ |μ|</div>
-    <p>ความแปรปรวนของกลุ่มตัวอย่างใช้ตัวหาร n − 1</p>
+    <div class="formula">พิสัย = มากสุด − น้อยสุด<br>ประชากร: σ² = Σ(xᵢ−μ)² ÷ N , σ = √σ²<br>ตัวอย่าง: s² = Σ(xᵢ−x̄)² ÷ (n−1) , s = √s²<br>C.V. = σ ÷ |μ| (หรือ s ÷ |x̄|)</div>
     <h3>🌿 เคล็ดลับนักผจญภัย</h3>
     <p>คุยกับผู้รู้หน้าบ้านเพื่อฟังสรุปก่อนออกเดินทาง และตอบคำถามให้ถูกอย่างน้อย 3 ใน 5 ข้อเพื่อจับสัตว์เทพ!</p>
   </aside>
@@ -340,7 +367,7 @@ body.ui #joy, body.ui #ba { display: none; }
 /* =========================================================
    SETUP & UTILITIES
    ========================================================= */
-const W = 320, H = 224, T = 16;
+const W = 400, H = 264, T = 24;
 const $ = s => document.querySelector(s);
 const cv = $('#c'), cx = cv.getContext('2d');
 cv.width = W; cv.height = H;
@@ -397,7 +424,7 @@ function makeHero(facingBack = false, step = 0) {
     px(g, 6, 4, 12, 10, '#f2c9a0');
     px(g, 5, 5, 1, 7, '#3b1f14');
     px(g, 18, 5, 1, 7, '#3b1f14');
-    // Layered brown hair
+    // Hair
     px(g, 5, 2, 14, 5, '#5c2e1c');
     px(g, 6, 1, 12, 2, '#7c3f25');
     px(g, 4, 4, 2, 4, '#4a2415');
@@ -421,11 +448,11 @@ function makeHero(facingBack = false, step = 0) {
 
 function makeNPC(idx) {
   const palettes = [
-    { robe: '#15803d', trim: '#facc15', hair: '#e2e8f0', beard: true, hat: 'scholar' }, // ลุงหลี่
-    { robe: '#b91c1c', trim: '#fde047', hair: '#1e1b2e', pin: true, hat: 'bun' },       // เจ๊เหม่ย
-    { robe: '#0369a1', trim: '#bae6fd', hair: '#334155', hat: 'band' },                // เสี่ยวหู่
-    { robe: '#475569', trim: '#e2e8f0', hair: '#cbd5e1', beard: true, hat: 'sage' },   // อาจารย์หลง
-    { robe: '#b45309', trim: '#fef08a', hair: '#f8fafc', beard: true, hat: 'crown' }   // ท่านเฉิน
+    { robe: '#15803d', trim: '#facc15', hair: '#e2e8f0', beard: true, hat: 'scholar' },
+    { robe: '#b91c1c', trim: '#fde047', hair: '#1e1b2e', pin: true, hat: 'bun' },
+    { robe: '#0369a1', trim: '#bae6fd', hair: '#334155', hat: 'band' },
+    { robe: '#475569', trim: '#e2e8f0', hair: '#cbd5e1', beard: true, hat: 'sage' },
+    { robe: '#b45309', trim: '#fef08a', hair: '#f8fafc', beard: true, hat: 'crown' }
   ];
   const p = palettes[idx];
   return mkCanvas(24, 32, g => {
@@ -470,188 +497,98 @@ function makeNPC(idx) {
 
 function makeTortoise() {
   return mkCanvas(48, 40, g => {
-    px(g, 8, 28, 8, 9, '#0f766e');
-    px(g, 10, 29, 4, 6, '#5eead4');
-    px(g, 12, 31, 2, 2, '#042f2e');
-    px(g, 26, 26, 10, 11, '#115e59');
-    px(g, 28, 27, 6, 8, '#2dd4bf');
-    px(g, 30, 30, 2, 2, '#042f2e');
-    px(g, 31, 33, 2, 2, '#042f2e');
-    px(g, 2, 24, 6, 4, '#0f766e');
-    px(g, 1, 25, 3, 2, '#5eead4');
-    px(g, 34, 14, 10, 10, '#14b8a6');
-    px(g, 37, 10, 9, 8, '#2dd4bf');
-    px(g, 38, 9, 7, 2, '#5eead4');
-    px(g, 42, 12, 2, 2, '#0f172a');
-    px(g, 43, 12, 1, 1, '#ffffff');
+    px(g, 8, 28, 8, 9, '#0f766e'); px(g, 10, 29, 4, 6, '#5eead4'); px(g, 12, 31, 2, 2, '#042f2e');
+    px(g, 26, 26, 10, 11, '#115e59'); px(g, 28, 27, 6, 8, '#2dd4bf'); px(g, 30, 30, 2, 2, '#042f2e'); px(g, 31, 33, 2, 2, '#042f2e');
+    px(g, 2, 24, 6, 4, '#0f766e'); px(g, 1, 25, 3, 2, '#5eead4');
+    px(g, 34, 14, 10, 10, '#14b8a6'); px(g, 37, 10, 9, 8, '#2dd4bf'); px(g, 38, 9, 7, 2, '#5eead4');
+    px(g, 42, 12, 2, 2, '#0f172a'); px(g, 43, 12, 1, 1, '#ffffff');
     px(g, 33, 18, 7, 2, '#fde047');
-    px(g, 8, 12, 26, 16, '#0284c7');
-    px(g, 11, 9, 20, 4, '#0ea5e9');
-    px(g, 14, 7, 14, 3, '#38bdf8');
+    px(g, 8, 12, 26, 16, '#0284c7'); px(g, 11, 9, 20, 4, '#0ea5e9'); px(g, 14, 7, 14, 3, '#38bdf8');
     px(g, 6, 18, 29, 8, '#0369a1');
-    px(g, 8, 24, 27, 2, '#facc15');
-    px(g, 12, 13, 2, 12, '#facc15');
-    px(g, 20, 9, 2, 16, '#facc15');
-    px(g, 28, 13, 2, 12, '#facc15');
-    px(g, 10, 15, 22, 2, '#fde047');
-    px(g, 14, 20, 14, 2, '#fde047');
-    px(g, 14, 11, 4, 2, '#7dd3fc');
-    px(g, 22, 11, 4, 2, '#7dd3fc');
+    px(g, 8, 24, 27, 2, '#facc15'); px(g, 12, 13, 2, 12, '#facc15'); px(g, 20, 9, 2, 16, '#facc15'); px(g, 28, 13, 2, 12, '#facc15');
+    px(g, 10, 15, 22, 2, '#fde047'); px(g, 14, 20, 14, 2, '#fde047');
+    px(g, 14, 11, 4, 2, '#7dd3fc'); px(g, 22, 11, 4, 2, '#7dd3fc');
   });
 }
 
 function makePhoenix() {
   return mkCanvas(48, 44, g => {
-    px(g, 21, 1, 6, 10, '#ea580c');
-    px(g, 22, 0, 4, 8, '#f97316');
-    px(g, 23, 3, 2, 6, '#fde047');
-    px(g, 2, 8, 14, 6, '#991b1b');
-    px(g, 4, 12, 14, 8, '#dc2626');
-    px(g, 6, 18, 14, 8, '#ea580c');
-    px(g, 8, 10, 6, 12, '#f59e0b');
-    px(g, 3, 9, 4, 14, '#facc15');
-    px(g, 32, 8, 14, 6, '#991b1b');
-    px(g, 30, 12, 14, 8, '#dc2626');
-    px(g, 28, 18, 14, 8, '#ea580c');
-    px(g, 34, 10, 6, 12, '#f59e0b');
-    px(g, 41, 9, 4, 14, '#facc15');
-    px(g, 18, 28, 12, 11, '#b91c1c');
-    px(g, 20, 30, 8, 12, '#f97316');
-    px(g, 22, 32, 4, 11, '#fde047');
-    px(g, 18, 14, 12, 16, '#ea580c');
-    px(g, 20, 17, 8, 11, '#facc15');
-    px(g, 22, 19, 4, 7, '#fef08a');
+    px(g, 21, 1, 6, 10, '#ea580c'); px(g, 22, 0, 4, 8, '#f97316'); px(g, 23, 3, 2, 6, '#fde047');
+    px(g, 2, 8, 14, 6, '#991b1b'); px(g, 4, 12, 14, 8, '#dc2626'); px(g, 6, 18, 14, 8, '#ea580c');
+    px(g, 8, 10, 6, 12, '#f59e0b'); px(g, 3, 9, 4, 14, '#facc15');
+    px(g, 32, 8, 14, 6, '#991b1b'); px(g, 30, 12, 14, 8, '#dc2626'); px(g, 28, 18, 14, 8, '#ea580c');
+    px(g, 34, 10, 6, 12, '#f59e0b'); px(g, 41, 9, 4, 14, '#facc15');
+    px(g, 18, 28, 12, 11, '#b91c1c'); px(g, 20, 30, 8, 12, '#f97316'); px(g, 22, 32, 4, 11, '#fde047');
+    px(g, 18, 14, 12, 16, '#ea580c'); px(g, 20, 17, 8, 11, '#facc15'); px(g, 22, 19, 4, 7, '#fef08a');
     px(g, 19, 10, 10, 7, '#dc2626');
-    px(g, 20, 12, 2, 2, '#0f172a');
-    px(g, 26, 12, 2, 2, '#0f172a');
-    px(g, 21, 12, 1, 1, '#fef08a');
-    px(g, 27, 12, 1, 1, '#fef08a');
+    px(g, 20, 12, 2, 2, '#0f172a'); px(g, 26, 12, 2, 2, '#0f172a');
+    px(g, 21, 12, 1, 1, '#fef08a'); px(g, 27, 12, 1, 1, '#fef08a');
     px(g, 22, 14, 4, 4, '#f59e0b');
   });
 }
 
 function makeTiger() {
   return mkCanvas(48, 40, g => {
-    px(g, 8, 4, 16, 3, '#f8fafc');
-    px(g, 6, 6, 4, 10, '#f8fafc');
-    px(g, 8, 14, 10, 3, '#f8fafc');
-    px(g, 22, 6, 3, 5, '#0f172a');
-    px(g, 12, 4, 2, 3, '#0f172a');
-    px(g, 6, 10, 4, 2, '#0f172a');
-    px(g, 10, 16, 26, 14, '#ffffff');
-    px(g, 12, 14, 22, 16, '#f1f5f9');
-    px(g, 10, 26, 7, 10, '#e2e8f0');
-    px(g, 22, 26, 8, 12, '#ffffff');
-    px(g, 23, 35, 6, 2, '#0f172a');
-    px(g, 13, 16, 2, 7, '#0f172a');
-    px(g, 17, 15, 2, 9, '#0f172a');
-    px(g, 21, 16, 2, 8, '#0f172a');
-    px(g, 12, 28, 3, 2, '#0f172a');
-    px(g, 23, 29, 4, 2, '#0f172a');
+    px(g, 8, 4, 16, 3, '#f8fafc'); px(g, 6, 6, 4, 10, '#f8fafc'); px(g, 8, 14, 10, 3, '#f8fafc');
+    px(g, 22, 6, 3, 5, '#0f172a'); px(g, 12, 4, 2, 3, '#0f172a'); px(g, 6, 10, 4, 2, '#0f172a');
+    px(g, 10, 16, 26, 14, '#ffffff'); px(g, 12, 14, 22, 16, '#f1f5f9');
+    px(g, 10, 26, 7, 10, '#e2e8f0'); px(g, 22, 26, 8, 12, '#ffffff'); px(g, 23, 35, 6, 2, '#0f172a');
+    px(g, 13, 16, 2, 7, '#0f172a'); px(g, 17, 15, 2, 9, '#0f172a'); px(g, 21, 16, 2, 8, '#0f172a');
+    px(g, 12, 28, 3, 2, '#0f172a'); px(g, 23, 29, 4, 2, '#0f172a');
     px(g, 24, 11, 18, 16, '#ffffff');
-    px(g, 23, 9, 4, 4, '#0f172a');
-    px(g, 39, 9, 4, 4, '#0f172a');
-    px(g, 25, 10, 2, 2, '#f8fafc');
-    px(g, 40, 10, 2, 2, '#f8fafc');
-    px(g, 31, 12, 4, 2, '#0f172a');
-    px(g, 32, 15, 2, 2, '#0f172a');
-    px(g, 28, 17, 3, 2, '#0ea5e9');
-    px(g, 35, 17, 3, 2, '#0ea5e9');
-    px(g, 29, 17, 1, 1, '#ffffff');
-    px(g, 36, 17, 1, 1, '#ffffff');
-    px(g, 25, 20, 3, 2, '#0f172a');
-    px(g, 38, 20, 3, 2, '#0f172a');
-    px(g, 31, 20, 4, 2, '#f472b6');
-    px(g, 30, 23, 6, 3, '#0f172a');
-    px(g, 31, 24, 4, 2, '#fb7185');
+    px(g, 23, 9, 4, 4, '#0f172a'); px(g, 39, 9, 4, 4, '#0f172a');
+    px(g, 25, 10, 2, 2, '#f8fafc'); px(g, 40, 10, 2, 2, '#f8fafc');
+    px(g, 31, 12, 4, 2, '#0f172a'); px(g, 32, 15, 2, 2, '#0f172a');
+    px(g, 28, 17, 3, 2, '#0ea5e9'); px(g, 35, 17, 3, 2, '#0ea5e9');
+    px(g, 29, 17, 1, 1, '#ffffff'); px(g, 36, 17, 1, 1, '#ffffff');
+    px(g, 25, 20, 3, 2, '#0f172a'); px(g, 38, 20, 3, 2, '#0f172a');
+    px(g, 31, 20, 4, 2, '#f472b6'); px(g, 30, 23, 6, 3, '#0f172a'); px(g, 31, 24, 4, 2, '#fb7185');
   });
 }
 
 function makeDragon() {
   return mkCanvas(48, 44, g => {
-    px(g, 6, 8, 12, 20, '#0f766e');
-    px(g, 4, 12, 8, 14, '#14b8a6');
-    px(g, 8, 6, 10, 8, '#2dd4bf');
-    px(g, 10, 20, 16, 20, '#dc2626');
-    px(g, 12, 22, 12, 16, '#facc15');
-    px(g, 14, 24, 4, 4, '#ffffff');
-    px(g, 18, 28, 4, 4, '#ffffff');
-    px(g, 14, 32, 4, 4, '#dc2626');
+    px(g, 6, 8, 12, 20, '#0f766e'); px(g, 4, 12, 8, 14, '#14b8a6'); px(g, 8, 6, 10, 8, '#2dd4bf');
+    px(g, 10, 20, 16, 20, '#dc2626'); px(g, 12, 22, 12, 16, '#facc15');
+    px(g, 14, 24, 4, 4, '#ffffff'); px(g, 18, 28, 4, 4, '#ffffff'); px(g, 14, 32, 4, 4, '#dc2626');
     px(g, 10, 36, 18, 6, '#b91c1c');
-    px(g, 3, 28, 10, 6, '#eab308');
-    px(g, 5, 26, 6, 4, '#fef08a');
-    px(g, 14, 6, 18, 12, '#eab308');
-    px(g, 16, 8, 14, 8, '#fde047');
-    px(g, 18, 12, 12, 6, '#7f1d1d');
-    px(g, 20, 15, 3, 2, '#ffffff');
-    px(g, 10, 2, 6, 5, '#fef08a');
-    px(g, 22, 1, 8, 5, '#dc2626');
-    px(g, 21, 4, 10, 2, '#064e3b');
-    px(g, 22, 8, 4, 3, '#22d3ee');
-    px(g, 23, 7, 2, 5, '#ffffff');
-    px(g, 30, 8, 4, 2, '#fef08a');
-    px(g, 32, 6, 3, 2, '#ffffff');
-    px(g, 30, 14, 14, 10, '#f97316');
-    px(g, 34, 16, 12, 8, '#ec4899');
-    px(g, 36, 15, 4, 4, '#fef08a');
-    px(g, 42, 19, 3, 3, '#ffffff');
+    px(g, 3, 28, 10, 6, '#eab308'); px(g, 5, 26, 6, 4, '#fef08a');
+    px(g, 14, 6, 18, 12, '#eab308'); px(g, 16, 8, 14, 8, '#fde047');
+    px(g, 18, 12, 12, 6, '#7f1d1d'); px(g, 20, 15, 3, 2, '#ffffff');
+    px(g, 10, 2, 6, 5, '#fef08a'); px(g, 22, 1, 8, 5, '#dc2626'); px(g, 21, 4, 10, 2, '#064e3b');
+    px(g, 22, 8, 4, 3, '#22d3ee'); px(g, 23, 7, 2, 5, '#ffffff');
+    px(g, 30, 8, 4, 2, '#fef08a'); px(g, 32, 6, 3, 2, '#ffffff');
+    px(g, 30, 14, 14, 10, '#f97316'); px(g, 34, 16, 12, 8, '#ec4899');
+    px(g, 36, 15, 4, 4, '#fef08a'); px(g, 42, 19, 3, 3, '#ffffff');
   });
 }
 
 function makeQilin() {
   return mkCanvas(48, 44, g => {
-    px(g, 4, 18, 8, 12, '#f97316');
-    px(g, 5, 16, 6, 10, '#facc15');
-    px(g, 6, 14, 4, 6, '#fef08a');
-    px(g, 12, 28, 5, 12, '#ca8a04');
-    px(g, 20, 29, 5, 11, '#eab308');
-    px(g, 28, 28, 5, 12, '#ca8a04');
-    px(g, 34, 29, 5, 11, '#eab308');
-    px(g, 11, 38, 6, 3, '#b45309');
-    px(g, 19, 38, 6, 3, '#b45309');
-    px(g, 27, 38, 6, 3, '#b45309');
-    px(g, 33, 38, 6, 3, '#b45309');
-    px(g, 10, 18, 26, 12, '#eab308');
-    px(g, 12, 19, 22, 9, '#facc15');
-    px(g, 14, 21, 16, 5, '#fef08a');
-    px(g, 24, 8, 10, 12, '#f59e0b');
-    px(g, 26, 6, 8, 8, '#fde047');
-    px(g, 30, 8, 14, 11, '#eab308');
-    px(g, 32, 10, 10, 8, '#fde047');
-    px(g, 34, 2, 3, 7, '#fef08a');
-    px(g, 39, 3, 3, 6, '#fef08a');
-    px(g, 38, 12, 3, 2, '#0f172a');
-    px(g, 39, 12, 1, 1, '#ffffff');
+    px(g, 4, 18, 8, 12, '#f97316'); px(g, 5, 16, 6, 10, '#facc15'); px(g, 6, 14, 4, 6, '#fef08a');
+    px(g, 12, 28, 5, 12, '#ca8a04'); px(g, 20, 29, 5, 11, '#eab308'); px(g, 28, 28, 5, 12, '#ca8a04'); px(g, 34, 29, 5, 11, '#eab308');
+    px(g, 11, 38, 6, 3, '#b45309'); px(g, 19, 38, 6, 3, '#b45309'); px(g, 27, 38, 6, 3, '#b45309'); px(g, 33, 38, 6, 3, '#b45309');
+    px(g, 10, 18, 26, 12, '#eab308'); px(g, 12, 19, 22, 9, '#facc15'); px(g, 14, 21, 16, 5, '#fef08a');
+    px(g, 24, 8, 10, 12, '#f59e0b'); px(g, 26, 6, 8, 8, '#fde047');
+    px(g, 30, 8, 14, 11, '#eab308'); px(g, 32, 10, 10, 8, '#fde047');
+    px(g, 34, 2, 3, 7, '#fef08a'); px(g, 39, 3, 3, 6, '#fef08a');
+    px(g, 38, 12, 3, 2, '#0f172a'); px(g, 39, 12, 1, 1, '#ffffff');
   });
 }
 
 function makeMouse() {
   return mkCanvas(40, 40, g => {
-    px(g, 30, 28, 7, 2, '#b45309');
-    px(g, 35, 22, 2, 8, '#b45309');
-    px(g, 31, 20, 6, 2, '#b45309');
-    px(g, 6, 4, 12, 12, '#5f9ea0');
-    px(g, 22, 4, 12, 12, '#5f9ea0');
-    px(g, 24, 6, 8, 8, '#d97706');
-    px(g, 10, 12, 20, 22, '#64b5b5');
-    px(g, 12, 10, 16, 22, '#7fd6d6');
-    px(g, 12, 34, 5, 3, '#b45309');
-    px(g, 23, 34, 5, 3, '#b45309');
-    px(g, 16, 26, 8, 6, '#facc15');
-    px(g, 18, 25, 4, 2, '#fef08a');
-    px(g, 15, 27, 3, 4, '#d97706');
-    px(g, 22, 27, 3, 4, '#d97706');
-    px(g, 4, 14, 13, 12, '#d97706');
-    px(g, 21, 14, 13, 12, '#d97706');
-    px(g, 17, 19, 4, 2, '#d97706');
-    px(g, 6, 16, 9, 8, '#dcfce7');
-    px(g, 23, 16, 9, 8, '#dcfce7');
-    px(g, 7, 17, 3, 3, '#fef9c3');
-    px(g, 24, 17, 3, 3, '#fef9c3');
-    px(g, 10, 19, 3, 3, '#0f172a');
-    px(g, 27, 19, 3, 3, '#0f172a');
-    px(g, 11, 19, 1, 1, '#ffffff');
-    px(g, 28, 19, 1, 1, '#ffffff');
+    px(g, 30, 28, 7, 2, '#b45309'); px(g, 35, 22, 2, 8, '#b45309'); px(g, 31, 20, 6, 2, '#b45309');
+    px(g, 6, 4, 12, 12, '#5f9ea0'); px(g, 22, 4, 12, 12, '#5f9ea0'); px(g, 24, 6, 8, 8, '#d97706');
+    px(g, 10, 12, 20, 22, '#64b5b5'); px(g, 12, 10, 16, 22, '#7fd6d6');
+    px(g, 12, 34, 5, 3, '#b45309'); px(g, 23, 34, 5, 3, '#b45309');
+    px(g, 16, 26, 8, 6, '#facc15'); px(g, 18, 25, 4, 2, '#fef08a');
+    px(g, 15, 27, 3, 4, '#d97706'); px(g, 22, 27, 3, 4, '#d97706');
+    px(g, 4, 14, 13, 12, '#d97706'); px(g, 21, 14, 13, 12, '#d97706'); px(g, 17, 19, 4, 2, '#d97706');
+    px(g, 6, 16, 9, 8, '#dcfce7'); px(g, 23, 16, 9, 8, '#dcfce7');
+    px(g, 7, 17, 3, 3, '#fef9c3'); px(g, 24, 17, 3, 3, '#fef9c3');
+    px(g, 10, 19, 3, 3, '#0f172a'); px(g, 27, 19, 3, 3, '#0f172a');
+    px(g, 11, 19, 1, 1, '#ffffff'); px(g, 28, 19, 1, 1, '#ffffff');
   });
 }
 
@@ -680,7 +617,7 @@ const SP = {
 /* =========================================================
    GAME DATA
    ========================================================= */
-const BV = ['#3d8b3a', '#2f7a32', '#1e5e2c', '#4caf50', '#2b95d6'];
+const BV = ['#3d8b3a', '#2f7a32', '#1e5e2c', '#4ade80', '#2b95d6'];
 const B = [
   ['#2c5a4c', '#244b3f', '#173d33', '#2a7a5a', '#2d6aa8'],
   ['#5a2a22', '#7a3328', '#3a1a14', '#a84a2a', '#ff7a1a'],
@@ -696,11 +633,11 @@ const M = [
   { n: 'กิเลนทอง (บอส)', sp: 'qilin', npc: 'ท่านเฉิน', zone: 'ลานศักดิ์สิทธิ์สีทอง', topic: 'ค่าวัดการกระจาย', ic: '🦄' }
 ];
 const TX = [
-  ["ตารางแจกแจงความถี่: ความถี่สะสม (F) คือผลรวมความถี่ตั้งแต่ชั้นแรกถึงชั้นนั้น", "ความถี่สัมพัทธ์ = ความถี่ ÷ N (รวมทุกชั้น = 1) ส่วนร้อยละ = ความถี่สัมพัทธ์ × 100", "ขอบล่าง = (ค่าต่ำสุดของชั้น + ค่าสูงสุดของชั้นก่อนหน้า) ÷ 2 ส่วนขอบบน = (ค่าสูงสุดของชั้น + ค่าต่ำสุดของชั้นถัดไป) ÷ 2", "จุดกึ่งกลางชั้น = (ค่าสูงสุด + ค่าต่ำสุดของชั้น) ÷ 2 และความกว้างชั้น I = ขอบบน − ขอบล่าง"],
-  ["มุมของแผนภูมิวงกลม = (ความถี่ ÷ จำนวนข้อมูล) × 360°", "โค้งเบ้ซ้าย: x̄ < Med < Mode · โค้งสมมาตร: x̄ = Med = Mode", "โค้งเบ้ขวา: Mode < Med < x̄ (หางยาวไปทางขวา ค่าเฉลี่ยถูกดึงไปทางหาง)"],
-  ["เรียงข้อมูลน้อยไปมากก่อนเสมอ แล้วหาตำแหน่ง: Med อยู่ที่ (n+1)/2", "Q1 อยู่ตำแหน่ง (n+1)/4, Q2 = 2(n+1)/4, Q3 = 3(n+1)/4 ถ้าเป็นทศนิยมให้เฉลี่ยข้อมูลสองตัวที่ขนาบ", "ค่านอกเกณฑ์: ต่ำกว่า Q1 − 1.5(Q3−Q1) หรือสูงกว่า Q3 + 1.5(Q3−Q1)"],
-  ["ค่าเฉลี่ยเลขคณิต x̄ = Σx ÷ n และจำไว้ว่า Σx = n·x̄", "ค่าเฉลี่ยถ่วงน้ำหนัก = Σwx ÷ Σw เช่น เกรดเฉลี่ยถ่วงหน่วยกิต", "มัธยฐานอยู่ตำแหน่ง (n+1)/2 ทนต่อค่าผิดปกติกว่าค่าเฉลี่ย · ฐานนิยมคือค่าที่ซ้ำมากที่สุด อาจมีหลายค่าหรือไม่มีเลย"],
-  ["พิสัย = มากสุด − น้อยสุด · IQR = Q3 − Q1", "ความแปรปรวนประชากร σ² = Σ(x−μ)² ÷ N ส่วนกลุ่มตัวอย่าง s² หารด้วย n − 1", "S.D. = รากที่สองของความแปรปรวน · C.V. = σ/|μ| ใช้เปรียบเทียบการกระจายสัมพัทธ์"]
+  ["ตารางแจกแจงความถี่ · ตัวแปรสำคัญ: f = ความถี่ของชั้น, F = ความถี่สะสม (รวมตั้งแต่ชั้นแรกถึงชั้นนั้น), N = จำนวนข้อมูลทั้งหมด, I = ความกว้างชั้น", "ความถี่สัมพัทธ์ = f ÷ N (รวมทุกชั้น = 1) ส่วนร้อยละ = (f ÷ N) × 100", "ขอบล่าง = (ค่าต่ำสุดของชั้น + ค่าสูงสุดของชั้นก่อนหน้า) ÷ 2 ส่วนขอบบน = (ค่าสูงสุดของชั้น + ค่าต่ำสุดของชั้นถัดไป) ÷ 2", "จุดกึ่งกลางชั้น (xᵢ) = (ค่าสูงสุด + ค่าต่ำสุดของชั้น) ÷ 2 และความกว้างชั้น I = ขอบบน − ขอบล่าง"],
+  ["แผนภาพและการเบ้ · ตัวแปรสำคัญ: x̄ = ค่าเฉลี่ยเลขคณิต, Med = มัธยฐาน (ค่ากลาง), Mode = ฐานนิยม (ค่าที่ซ้ำมากที่สุด)", "มุมของแผนภูมิวงกลม = (ความถี่ f ÷ จำนวนข้อมูล N) × 360°", "โค้งเบ้ซ้าย: x̄ < Med < Mode · โค้งสมมาตร: x̄ = Med = Mode · โค้งเบ้ขวา: Mode < Med < x̄"],
+  ["ตำแหน่งข้อมูลและแผนภาพกล่อง · ตัวแปรสำคัญ: n = จำนวนข้อมูลตัวอย่าง, Q₁, Q₂, Q₃ = ควอร์ไทล์ที่ 1, 2, 3 และ IQR = พิสัยระหว่างควอร์ไทล์ (Q₃ − Q₁)", "เรียงข้อมูลน้อยไปมากก่อนเสมอ: Med (หรือ Q₂) อยู่ที่ตำแหน่ง (n+1)/2, Q₁ อยู่ที่ (n+1)/4, Q₃ อยู่ที่ 3(n+1)/4", "ค่านอกเกณฑ์: ต่ำกว่า Q₁ − 1.5(IQR) หรือสูงกว่า Q₃ + 1.5(IQR)"],
+  ["ค่ากลางของข้อมูล · ตัวแปรสำคัญ: xᵢ = ค่าข้อมูลแต่ละตัว, wᵢ = น้ำหนักของข้อมูล (เช่น หน่วยกิต), Σ = ผลรวมทั้งหมด, n = จำนวนข้อมูล", "ค่าเฉลี่ยเลขคณิต x̄ = Σxᵢ ÷ n และจำไว้ว่าผลรวม Σxᵢ = n·x̄ · ส่วนค่าเฉลี่ยถ่วงน้ำหนัก = Σwᵢxᵢ ÷ Σwᵢ", "มัธยฐาน (Med) ทนต่อค่าผิดปกติกว่าค่าเฉลี่ย · ฐานนิยม (Mode) คือค่าที่ซ้ำมากที่สุด อาจมีหลายค่าหรือไม่มีเลย"],
+  ["ค่าวัดการกระจาย · ตัวแปรสำคัญ: μ = ค่าเฉลี่ยประชากร, σ² และ σ = ความแปรปรวนและ S.D. ประชากร, s² และ s = ความแปรปรวนและ S.D. ตัวอย่าง, C.V. = สัมประสิทธิ์การแปรผัน", "พิสัย = มากสุด − น้อยสุด · ความแปรปรวนประชากร σ² = Σ(xᵢ−μ)² ÷ N ส่วนกลุ่มตัวอย่าง s² หารด้วย n − 1", "S.D. (σ หรือ s) = รากที่สองของความแปรปรวน · C.V. = σ/|μ| ใช้เปรียบเทียบการกระจายสัมพัทธ์"]
 ];
 const Q = [
   [["ความถี่สัมพัทธ์ของชั้นหนึ่งหาได้จาก?", "ความถี่ ÷ N", "ความถี่ × N", "N ÷ ความถี่", "ความถี่ − N"], ["ความถี่ 3 ชั้นแรกคือ 4, 6, 5 ความถี่สะสมของชั้นที่ 3 เท่ากับ?", "15", "5", "11", "6"], ["ชั้น 11–20 และ 21–30 ขอบบนของชั้น 11–20 คือ?", "20.5", "20", "21", "19.5"], ["จุดกึ่งกลางของชั้น 11–20 คือ?", "15.5", "15", "16", "10.5"], ["N = 40 ชั้นหนึ่งมีความถี่ 8 ร้อยละของความถี่สัมพัทธ์คือ?", "20", "8", "5", "32"]],
@@ -783,82 +720,112 @@ const sfx = {
 };
 
 /* =========================================================
-   WORLD: CHINESE HOUSES & ANCIENT TWISTED GREEN TREE
+   WORLD, CHINESE HOUSES & ANCIENT TWISTED GREEN TREES
    ========================================================= */
-function house(c, x, y, k) {
-  c.fillStyle = '#7a7f85'; c.fillRect(x + 4, y + 56, 72, 8);
-  c.fillStyle = '#e8dcc0'; c.fillRect(x + 6, y + 26, 68, 32);
-  c.fillStyle = '#6d2b1f'; [6, 26, 50, 72].forEach(o => c.fillRect(x + o - 2, y + 26, 4, 32));
-  c.fillStyle = '#2b4a52'; c.fillRect(x + 12, y + 36, 10, 10); c.fillRect(x + 58, y + 36, 10, 10);
-  c.fillStyle = '#8e2418'; c.fillRect(x + 34, y + 36, 12, 22);
-  c.fillStyle = '#f2c14e'; c.fillRect(x + 43, y + 48, 2, 3);
-  c.fillStyle = '#b3261e'; c.fillRect(x, y + 14, 80, 14);
-  c.fillStyle = '#c6392c'; c.fillRect(x + 6, y + 6, 68, 10);
-  c.fillStyle = '#d9503f'; c.fillRect(x + 14, y, 52, 8);
-  c.fillRect(x - 3, y + 11, 7, 4); c.fillRect(x + 76, y + 11, 7, 4);
-  c.fillStyle = '#8a1b15'; [19, 23, 10, 3].forEach((o, i) => c.fillRect(x + (i > 1 ? 10 : 2), y + o, i > 1 ? 60 : 76, 1));
-  c.fillStyle = '#e0b43a'; c.fillRect(x, y + 27, 80, 2);
-  c.fillStyle = '#e53935'; c.fillRect(x + 8, y + 30, 4, 6); c.fillRect(x + 68, y + 30, 4, 6);
-  c.fillStyle = '#1a1326'; c.fillRect(x + 30, y + 14, 20, 12);
-  c.fillStyle = '#f2c14e'; c.font = 'bold 11px serif'; c.textAlign = 'center';
-  c.fillText('龜鳳虎龍麟'[k], x + 40, y + 24);
+function drawHouse(c, x, y, k) {
+  const w = T * 5, h = T * 4;
+  px(c, x + 6, y + h - 10, w - 12, 10, '#64748b');
+  px(c, x + 8, y + h - 8, w - 16, 4, '#94a3b8');
+  px(c, x + 10, y + 38, w - 20, h - 46, '#e8dcc0');
+  [10, 38, w - 42, w - 14].forEach(ox => px(c, x + ox, y + 38, 6, h - 46, '#4a1d1f'));
+  px(c, x + 20, y + 50, 14, 14, '#1e3a46');
+  px(c, x + 22, y + 52, 10, 10, '#fde68a');
+  px(c, x + w - 34, y + 50, 14, 14, '#1e3a46');
+  px(c, x + w - 32, y + 52, 10, 10, '#fde68a');
+  px(c, x + w / 2 - 11, y + 50, 22, h - 58, '#7f1d1d');
+  px(c, x + w / 2 - 9, y + 52, 18, h - 62, '#991b1b');
+  px(c, x + w / 2 + 5, y + 66, 3, 3, '#facc15');
+  px(c, x - 4, y + 24, w + 8, 16, '#7f1d1d');
+  px(c, x + 6, y + 12, w - 12, 14, '#991b1b');
+  px(c, x + 18, y + 3, w - 36, 11, '#b91c1c');
+  px(c, x - 8, y + 20, 10, 5, '#450a0a');
+  px(c, x + w - 2, y + 20, 10, 5, '#450a0a');
+  px(c, x + 18, y + 2, w - 36, 2, '#facc15');
+  px(c, x, y + 38, w, 3, '#eab308');
+  px(c, x + w / 2 - 16, y + 24, 32, 16, '#1e1b2e');
+  c.strokeStyle = '#facc15'; c.lineWidth = 2; c.strokeRect(x + w / 2 - 16, y + 24, 32, 16);
+  c.fillStyle = '#fde047'; c.font = 'bold 14px serif'; c.textAlign = 'center';
+  c.fillText('龜鳳虎龍麟'[k], x + w / 2, y + 37);
 }
 
-// ต้นไม้โบราณบิดเกลียวสีเขียว (วาดด้วย Canvas function tree(c, x, y, d, l))
-function tree(c, x, y, d, l) {
+// High-detail Ancient Twisted Green Pixel Art Tree Sprite (40x42)
+const ANCIENT_TREE_SPRITE = mkCanvas(40, 42, g => {
   // Ground shadow
-  c.fillStyle = 'rgba(10, 26, 20, 0.34)';
-  c.fillRect(x + 1, y + 13, 14, 3);
+  g.fillStyle = 'rgba(10, 26, 20, 0.35)';
+  g.beginPath();
+  g.ellipse(20, 38, 17, 4, 0, 0, Math.PI * 2);
+  g.fill();
 
-  // Gnarled spreading roots & twisted trunk (#5b3a1e / #8d5a2b / #b88456)
-  c.fillStyle = '#5b3a1e';
-  c.fillRect(x + 2, y + 13, 4, 2);   // left root
-  c.fillRect(x + 10, y + 13, 4, 2);  // right root
-  c.fillRect(x + 4, y + 11, 8, 4);   // wide base
-  c.fillRect(x + 5, y + 8, 6, 4);    // lower twisted trunk
-  c.fillRect(x + 7, y + 6, 5, 3);    // upper curve
+  // Warm brown twisted bark palette
+  const bO = '#2b1810', bD = '#4a291a', bM = '#6e3f28', bL = '#965a3a', bH = '#b87852';
 
-  c.fillStyle = '#8d5a2b';
-  c.fillRect(x + 5, y + 12, 6, 2);
-  c.fillRect(x + 6, y + 9, 4, 3);
-  c.fillRect(x + 8, y + 7, 3, 2);
-  c.fillRect(x + 3, y + 13, 2, 1);
-  c.fillRect(x + 11, y + 13, 2, 1);
+  // Wide twisted gnarled roots spreading at the base
+  px(g, 5, 34, 8, 4, bO); px(g, 6, 35, 6, 2, bD); px(g, 7, 35, 4, 1, bM);
+  px(g, 26, 34, 9, 4, bO); px(g, 27, 35, 7, 2, bD); px(g, 28, 35, 4, 1, bM);
+  px(g, 11, 32, 18, 7, bO);
+  px(g, 12, 33, 16, 5, bD);
+  px(g, 13, 33, 13, 3, bM);
+  px(g, 14, 34, 6, 2, bL); px(g, 22, 34, 4, 1, bL);
+  px(g, 15, 36, 4, 2, bH);
 
-  c.fillStyle = '#b88456';
-  c.fillRect(x + 6, y + 10, 2, 2);
-  c.fillRect(x + 8, y + 7, 2, 1);
-  c.fillRect(x + 6, y + 13, 2, 1);
+  // Twisted S-curve trunk
+  px(g, 14, 25, 11, 9, bO);
+  px(g, 15, 25, 9, 9, bD);
+  px(g, 16, 26, 7, 7, bM);
+  px(g, 17, 26, 4, 5, bL);
+  px(g, 18, 27, 2, 3, bH);
 
-  // Lush layered foliage canopy (#1e5e2c -> #2f7a32 -> #4caf50 -> #8be39a)
-  c.fillStyle = d || '#1e5e2c';
-  c.fillRect(x + 0, y + 3, 16, 6);
-  c.fillRect(x + 1, y + 1, 14, 9);
-  c.fillRect(x + 3, y + 0, 10, 10);
+  // Upper curving neck & forked branches reaching into canopy
+  px(g, 16, 19, 10, 8, bO);
+  px(g, 17, 20, 8, 6, bD);
+  px(g, 18, 20, 6, 5, bM);
+  px(g, 20, 20, 3, 4, bL);
+  px(g, 11, 16, 7, 6, bO); px(g, 12, 17, 5, 4, bM); px(g, 13, 17, 2, 2, bL);
+  px(g, 23, 15, 6, 7, bO); px(g, 24, 16, 4, 5, bM); px(g, 25, 16, 2, 2, bL);
 
-  // Emerald mid-tone clusters (#2f7a32)
-  c.fillStyle = '#2f7a32';
-  c.fillRect(x + 1, y + 2, 6, 5);
-  c.fillRect(x + 9, y + 2, 6, 5);
-  c.fillRect(x + 4, y + 1, 8, 6);
-  c.fillRect(x + 2, y + 6, 4, 2);
-  c.fillRect(x + 10, y + 6, 4, 2);
+  // Bark dithering texture lines
+  [[15, 30], [17, 32], [21, 31], [19, 24], [22, 22], [14, 28]].forEach(([tx, ty]) => {
+    px(g, tx, ty, 1, 1, bO);
+  });
 
-  // Bright green highlights (#4caf50)
-  c.fillStyle = l || '#4caf50';
-  c.fillRect(x + 2, y + 2, 4, 3);
-  c.fillRect(x + 6, y + 1, 4, 3);
-  c.fillRect(x + 10, y + 2, 4, 3);
-  c.fillRect(x + 4, y + 4, 3, 2);
-  c.fillRect(x + 9, y + 4, 3, 2);
+  // Rich emerald green, mint green & deep forest moss foliage palette
+  const lO = '#0d2b1f', lD = '#154734', lM = '#1f6e4b', lE = '#34a868', lL = '#6ee79a', lH = '#a7f3c2';
 
-  // Mint pixel sparkle highlights (#8be39a)
-  c.fillStyle = '#8be39a';
-  c.fillRect(x + 3, y + 2, 2, 1);
-  c.fillRect(x + 7, y + 1, 2, 1);
-  c.fillRect(x + 11, y + 2, 1, 1);
-  c.fillRect(x + 5, y + 4, 1, 1);
-  c.fillRect(x + 10, y + 4, 1, 1);
+  const puff = (cx0, cy0, r) => {
+    const r2 = r * r;
+    for (let dy = -r; dy <= r; dy++) {
+      for (let dx = -r; dx <= r; dx++) {
+        const d2 = dx * dx + dy * dy;
+        if (d2 <= r2) {
+          const x = Math.round(cx0 + dx), y = Math.round(cy0 + dy);
+          let col = lM;
+          if (dy >= r - 1 || (d2 > r2 * 0.72 && dy > 0)) col = lO;
+          else if (dy >= 1) col = ((x + y) % 2 === 0 && dy === 1) ? lM : lD;
+          else if (dy <= -r + 2 && dx >= -1 && dx <= r - 2) col = lH;
+          else if (dy < 0 && dx > -r + 1) col = ((x + y) % 2 === 0) ? lL : lE;
+          else col = lE;
+          px(g, x, y, 1, 1, col);
+        }
+      }
+    }
+  };
+
+  // Hanging moss / vine tendrils beneath the canopy
+  [[7, 21, 3], [10, 22, 4], [29, 21, 4], [33, 20, 3]].forEach(([vx, vy, vh]) => {
+    px(g, vx, vy, 2, vh, lD);
+    px(g, vx, vy, 1, vh - 1, lM);
+  });
+
+  // Layered canopy clusters (back-to-front)
+  puff(10, 17, 6); puff(30, 16, 6); puff(20, 16, 7);
+  puff(14, 13, 6); puff(26, 13, 6); puff(20, 12, 7);
+  puff(7, 13, 5);  puff(33, 12, 5);
+  puff(12, 9, 5);  puff(27, 9, 5);  puff(20, 7, 6);
+  puff(16, 6, 4);  puff(24, 6, 4);
+});
+
+function drawTree(c, x, y) {
+  c.drawImage(ANCIENT_TREE_SPRITE, Math.round(x - 8), Math.round(y - 16), 40, 42);
 }
 
 const SC = {};
@@ -886,9 +853,9 @@ function sc(k, i) {
       const x0 = 3 + 7 * k;
       for (let y = 2; y < 7; y++) for (let x = x0; x < x0 + 5; x++) set(x, y, 4);
       for (let x = x0 - 1; x < x0 + 6; x++) set(x, 2, 0);
-      ents.push({ t: 'npc', i: k, x: (x0 + 2) * T + 8, y: 7 * T + 14 });
+      ents.push({ t: 'npc', i: k, x: (x0 + 2) * T + 12, y: 7 * T + 18 });
     }
-    start = [18 * T + 16, 24 * T];
+    start = [18 * T + 24, 23 * T];
   } else {
     for (let n = 0; n < 3; n++) {
       const bx = 3 + R() * 24 | 0, by = 3 + R() * 12 | 0;
@@ -899,8 +866,8 @@ function sc(k, i) {
       if (Math.hypot(x - 15, y - 8) < 4 || Math.hypot(x - 15, y - 19) < 3 || (y >= 8 && y <= 19 && Math.abs(x - px0) < 2))
         if (y > 1 && y < mh - 2 && x > 1 && x < mw - 2) g[y * mw + x] = 0;
     }
-    ents.push({ t: 'mon', i, x: 15 * T + 8, y: 8 * T + 14 });
-    start = [15 * T + 8, 19 * T + 8];
+    ents.push({ t: 'mon', i, x: 15 * T + 12, y: 8 * T + 18 });
+    start = [15 * T + 12, 19 * T + 12];
   }
 
   const bg = document.createElement('canvas');
@@ -908,24 +875,29 @@ function sc(k, i) {
   const c = bg.getContext('2d');
   c.imageSmoothingEnabled = false;
   const R2 = rnd(3);
+  const treePlacements = [];
+
   for (let y = 0; y < mh; y++) {
     for (let x = 0; x < mw; x++) {
       const a = g[y * mw + x], X = x * T, Y = y * T;
       c.fillStyle = a === 1 ? '#c9a66b' : a === 3 ? bm[4] : bm[0];
       c.fillRect(X, Y, T, T);
-      c.fillStyle = a === 1 ? '#b08d57' : a === 3 ? 'rgba(255,255,255,0.34)' : bm[1];
-      for (let n = 0; n < 4; n++) c.fillRect(X + (R2() * 14 | 0), Y + (R2() * 14 | 0), a === 3 ? 3 : 2, a === 3 ? 1 : 2);
-      if (a === 2) tree(c, X, Y, bm[2], bm[3]);
+      c.fillStyle = a === 1 ? '#b08d57' : a === 3 ? 'rgba(255,255,255,0.28)' : bm[1];
+      for (let n = 0; n < 5; n++) {
+        c.fillRect(X + (R2() * 20 | 0), Y + (R2() * 20 | 0), a === 3 ? 5 : 3, a === 3 ? 2 : 3);
+      }
+      if (a === 1) {
+        c.strokeStyle = 'rgba(90,65,30,0.28)';
+        c.strokeRect(X + 1, Y + 1, T - 2, T - 2);
+      }
+      if (a === 2) {
+        treePlacements.push({ x: X, y: Y });
+      }
     }
   }
+  treePlacements.sort((a, b) => a.y - b.y).forEach(tp => drawTree(c, tp.x, tp.y));
   if (v) {
-    for (let k = 0; k < 5; k++) house(c, (3 + 7 * k) * T, 3 * T, k);
-    for (let x = 4; x < mw - 3; x += 4) {
-      [10, 21].forEach(y => {
-        c.fillStyle = '#5b3a1e'; c.fillRect(x * T + 7, y * T + 2, 2, 10);
-        c.fillStyle = '#e53935'; c.fillRect(x * T + 5, y * T, 6, 5);
-      });
-    }
+    for (let k = 0; k < 5; k++) drawHouse(c, (3 + 7 * k) * T, 3 * T, k);
   }
   return SC[key] = { k, i, mw, mh, g, bg, ents, start };
 }
@@ -944,7 +916,7 @@ const loadS = () => { try { return JSON.parse(localStorage.getItem('tsk')); } ca
 function enter(k, i) {
   S = sc(k, i || 0);
   const e = [...S.ents];
-  if (k === 'v' && sv.c[4]) e.push({ t: 'mouse', x: 27 * T + 8, y: 15 * T + 14 });
+  if (k === 'v' && sv.c[4]) e.push({ t: 'mouse', x: 27 * T + 12, y: 15 * T + 18 });
   S.E = e;
   p.x = S.start[0]; p.y = S.start[1];
   $('#hm').style.display = k === 'z' ? '' : 'none';
@@ -955,7 +927,7 @@ function hud() {
 }
 
 const solid = (x, y) => { const tx = Math.floor(x / T), ty = Math.floor(y / T); return tx < 0 || ty < 0 || tx >= S.mw || ty >= S.mh || S.g[ty * S.mw + tx] > 1; };
-const blocked = (x, y) => solid(x - 4, y) || solid(x + 4, y) || solid(x - 4, y - 5) || solid(x + 4, y - 5) || S.E.some(e => Math.abs(x - e.x) < 10 && Math.abs(y - e.y) < 7);
+const blocked = (x, y) => solid(x - 6, y) || solid(x + 6, y) || solid(x - 6, y - 8) || solid(x + 6, y - 8) || S.E.some(e => Math.abs(x - e.x) < 16 && Math.abs(y - e.y) < 11);
 
 function move(dt) {
   let ix = (keys.d || keys.arrowright ? 1 : 0) - (keys.a || keys.arrowleft ? 1 : 0);
@@ -965,17 +937,17 @@ function move(dt) {
   p.mv = l > 0.05;
   if (!p.mv) return;
   if (l > 1) { ix /= l; iy /= l; }
-  const sp = 74 * dt;
+  const sp = 108 * dt;
   const nx = p.x + ix * sp, ny = p.y + iy * sp;
   if (!blocked(nx, p.y)) p.x = nx;
   if (!blocked(p.x, ny)) p.y = ny;
   p.d = Math.abs(iy) > Math.abs(ix) ? (iy < 0 ? 1 : 0) : 0;
   if (ix) p.fl = ix < 0;
-  p.ph += dt * 9;
+  p.ph += dt * 10;
 }
 
 const near = () => {
-  let b = null, bd = 28;
+  let b = null, bd = 44;
   S.E.forEach(e => { const d = Math.hypot(e.x - p.x, e.y - p.y); if (d < bd) { bd = d; b = e; } });
   return b;
 };
@@ -983,8 +955,22 @@ const near = () => {
 function draw() {
   if (!S) return;
   cam.x = Math.max(0, Math.min(S.mw * T - W, Math.round(p.x - W / 2)));
-  cam.y = Math.max(0, Math.min(S.mh * T - H, Math.round(p.y - H / 2 - 8)));
+  cam.y = Math.max(0, Math.min(S.mh * T - H, Math.round(p.y - H / 2 - 10)));
   cx.drawImage(S.bg, -cam.x, -cam.y);
+
+  // Swaying red lanterns in village
+  if (S.k === 'v') {
+    for (let x = 4; x < S.mw - 3; x += 4) {
+      [10, 21].forEach(y => {
+        const lx = x * T + 12 - cam.x, ly = y * T + 2 - cam.y;
+        const sway = Math.sin(tm * 2.5 + x) * 2;
+        px(cx, lx - 1, ly, 2, 14, '#5c3a21');
+        px(cx, lx - 4 + sway, ly + 4, 8, 7, '#dc2626');
+        px(cx, lx - 2 + sway, ly + 5, 4, 5, '#fca5a5');
+        px(cx, lx - 2 + sway, ly + 11, 4, 2, '#facc15');
+      });
+    }
+  }
 
   const nr = st === 'play' ? near() : null;
   const L = S.E.map(e => ({ y: e.y, f: () => drawEnt(e, e === nr) }));
@@ -993,67 +979,68 @@ function draw() {
     f: () => {
       const x = Math.round(p.x - cam.x), y = Math.round(p.y - cam.y);
       cx.fillStyle = 'rgba(0,0,0,0.32)';
-      cx.fillRect(x - 6, y - 2, 12, 3);
+      cx.beginPath(); cx.ellipse(x, y - 1, 9, 4, 0, 0, Math.PI * 2); cx.fill();
       const frame = p.mv ? (Math.floor(p.ph) % 2 ? 1 : 2) : 0;
       const spr = p.d === 1 ? SP.heroB[frame] : SP.heroF[frame];
       cx.save(); cx.translate(x, 0);
       if (p.fl) cx.scale(-1, 1);
-      cx.drawImage(spr, -8, y - 20, 16, 21);
+      cx.drawImage(spr, -12, y - 30);
       cx.restore();
     }
   });
   L.sort((a, b) => a.y - b.y).forEach(o => o.f());
 
-  // Fireflies & ambient light particles
-  cx.fillStyle = '#ffe14d';
-  for (let i = 0; i < 18; i++) {
-    const a = (Math.sin(tm * 0.8 + i * 7) + 1) / 2;
-    cx.globalAlpha = a * 0.8;
-    cx.fillRect(((i * 97 + Math.sin(tm + i) * 20) % W + W) % W | 0, ((i * 53 + Math.cos(tm * 0.7 + i) * 14) % H + H) % H | 0, 1, 1);
+  // Soft drifting clouds
+  cx.fillStyle = 'rgba(255,250,235,0.12)';
+  for (let i = 0; i < 3; i++) {
+    const clX = ((tm * 12 + i * 160) % (W + 100)) - 50;
+    const clY = 22 + i * 38;
+    cx.fillRect(clX, clY, 46, 10);
+    cx.fillRect(clX + 8, clY - 6, 30, 8);
   }
-  if (S.k === 'v') {
-    for (let i = 0; i < 9; i++) {
-      const fx = (i * 61 + tm * (i % 2 ? 7 : -5)) % (S.mw * T);
-      const fy = 10 * T + Math.sin(tm * 1.8 + i) * 18 + i * 9;
-      cx.fillStyle = ['#ffe36b', '#ff9e70', '#9be7cf'][i % 3];
-      cx.globalAlpha = 0.55 + 0.4 * Math.sin(tm * 3 + i);
-      cx.fillRect(fx - cam.x, fy - cam.y, 2, 2);
-    }
+
+  // Golden fireflies / ambient particles
+  for (let i = 0; i < 20; i++) {
+    const a = (Math.sin(tm * 1.4 + i * 5) + 1) / 2;
+    cx.globalAlpha = a * 0.85;
+    cx.fillStyle = i % 3 === 0 ? '#fde047' : i % 3 === 1 ? '#86efac' : '#ff9e70';
+    cx.fillRect(((i * 97 + Math.sin(tm + i) * 24) % W + W) % W | 0, ((i * 53 + Math.cos(tm * 0.7 + i) * 16) % H + H) % H | 0, 2, 2);
   }
   cx.globalAlpha = 1;
 
-  const gr = cx.createRadialGradient(W / 2, H / 2, H * 0.45, W / 2, H / 2, H * 0.95);
+  // Vignette
+  const gr = cx.createRadialGradient(W / 2, H / 2, H * 0.48, W / 2, H / 2, H * 1.05);
   gr.addColorStop(0, 'rgba(0,0,0,0)');
-  gr.addColorStop(1, 'rgba(0,0,0,0.48)');
+  gr.addColorStop(1, 'rgba(0,0,0,0.45)');
   cx.fillStyle = gr; cx.fillRect(0, 0, W, H);
 }
 
 function drawEnt(e, hot) {
   const x = Math.round(e.x - cam.x), y = Math.round(e.y - cam.y);
-  cx.fillStyle = 'rgba(0,0,0,0.32)';
+  cx.fillStyle = 'rgba(0,0,0,0.34)';
   let top;
   if (e.t === 'npc') {
-    cx.fillRect(x - 6, y - 2, 12, 3);
-    cx.drawImage(SP.npc[e.i], x - 8, y - 20, 16, 21);
-    top = y - 24;
+    cx.beginPath(); cx.ellipse(x, y - 1, 9, 4, 0, 0, Math.PI * 2); cx.fill();
+    cx.drawImage(SP.npc[e.i], x - 12, y - 30);
+    top = y - 34;
   } else {
     const key = e.t === 'mouse' ? 'mouse' : M[e.i].sp;
     const s = SP[key];
-    const bob = Math.sin(tm * 3) * 2;
-    const w = s.width * 0.95, h = s.height * 0.95;
-    cx.fillRect(x - w / 3, y - 3, w * 2 / 3, 4);
+    const bob = Math.sin(tm * 3.2) * 3;
+    const w = s.width * 1.15, h = s.height * 1.15;
+    cx.beginPath(); cx.ellipse(x, y - 1, w / 2.6, 6, 0, 0, Math.PI * 2); cx.fill();
     if (e.t === 'mouse' || e.i === 4) {
-      cx.globalAlpha = 0.35 + 0.2 * Math.sin(tm * 4);
-      cx.fillStyle = '#ffe14d';
-      cx.fillRect(x - w / 2 - 3, y - h - 3 + bob, w + 6, h + 6);
-      cx.globalAlpha = 1;
+      cx.fillStyle = `rgba(250, 204, 21, ${0.22 + 0.14 * Math.sin(tm * 4)})`;
+      cx.beginPath(); cx.arc(x, y - h / 2 + bob, w * 0.65, 0, Math.PI * 2); cx.fill();
     }
     cx.drawImage(s, x - w / 2, y - h + bob, w, h);
-    top = y - h - 6;
+    top = y - h - 4 + bob;
   }
   if (hot) {
-    cx.fillStyle = '#fff'; cx.fillRect(x - 5, top - 9, 10, 10);
-    cx.fillStyle = '#b3261e'; cx.fillRect(x - 1, top - 7, 2, 4); cx.fillRect(x - 1, top - 2, 2, 2);
+    px(cx, x - 7, top - 14, 14, 14, '#fef08a');
+    cx.strokeStyle = '#0f172a'; cx.lineWidth = 2; cx.strokeRect(x - 7, top - 14, 14, 14);
+    px(cx, x - 1, top - 11, 2, 5, '#dc2626');
+    px(cx, x - 1, top - 4, 2, 2, '#dc2626');
   }
 }
 
